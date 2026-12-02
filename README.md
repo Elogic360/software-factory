@@ -1,101 +1,86 @@
-# Software Factory — Universal AI-Native Engineering Capability Platform
+# Software Factory — Universal AI-Native Software Engineering Platform
 
-> **A domain-general capability operating system** providing skills, tools, MCP servers, raw materials, quant engines, multi-agent adapters, and project scaffolding for AI coding agents to construct, test, and ship high-reliability software.
-
----
-
-## 🏛️ Core Architecture
-
-```
-                  SOFTWARE FACTORY
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-     SKILLS            TOOLS             MCP
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-                  CAPABILITY REGISTRY
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
- RAW MATERIALS       DOMAIN PACKS       KNOWLEDGE
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-                 PROJECT BOOTSTRAPPER
-                         │
-                ┌────────┴────────┐
-                │                 │
-             AGENTS            PROJECT
-                │                 │
-                └────────┬────────┘
-                         │
-                   BUILD SYSTEM
-                         │
-          ┌──────────────┼──────────────┐
-          │              │              │
-        TEST           SECURITY      OBSERVABILITY
-          │              │              │
-          └──────────────┼──────────────┘
-                         │
-                    VALIDATION
-                         │
-                       SHIP
-```
+> **A product-agnostic, context-efficient, multi-agent software engineering intelligence platform** that takes software products from any lifecycle stage (Stage 0 Idea through Stage 13 Legacy Modernization) through evidence-based architecture, implementation, verification, and delivery.
 
 ---
 
-## ⚡ Quick Start: Factory CLI
+## Status & Release Maturity
 
-The unified `factory` CLI manages all capabilities, diagnostics, validation, and project bootstrapping:
+- **Version:** `3.0.0-alpha.1` (Open-source preparation branch; root `LICENSE` pending owner approval)
+- **Core Compatibility:** Python `>=3.11`, zero mandatory external database infrastructure
+- **Supported Agent Runtimes:** Antigravity (`agy`), Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode
+
+---
+
+## Core Capabilities
+
+| Subsystem | Module / Location | Status |
+| :--- | :--- | :--- |
+| **Task Classification & Model Routing** | `core/intelligence_engine.py`, `registries/model_routing_registry.yaml` | Beta (Tested) |
+| **Provenance Knowledge Graph (Multi-Product Isolated)** | `core/knowledge_graph.py` | Beta (Tested) |
+| **Subject Factor Integration Contract & Read-Only Adapters** | `core/subject_factor_adapter.py` | Experimental |
+| **Tiered Context Assembly Pipeline (Tiers 0–4)** | `core/context_pipeline.py`, `core/context_optimizer.py` | Beta (Tested) |
+| **Universal Product Intake (7 Modes)** | `core/product_intake.py` | Beta (Tested) |
+| **Evidence-Based Maturity Assessor (12 Dimensions, Stage 0–13)** | `core/maturity_assessor.py` | Beta (Tested) |
+| **11 Production Lines, 10 Composable Profiles & Quality Gates** | `core/production_lines.py`, `registries/product_profiles.yaml` | Beta (Tested) |
+| **DAG Workflow Orchestrator & Artifact Traceability** | `core/workflow_engine.py`, `core/artifact_manager.py` | Beta (Tested) |
+| **13-Role Multi-Agent Orchestrator (Write Isolation)** | `core/agent_orchestrator.py`, `registries/agent_roles_registry.yaml` | Beta (Tested) |
+| **Modular Prompt Composer (10 Templates, 9 Sections)** | `core/prompt_engine.py`, `prompts/templates/catalog.yaml` | Beta (Tested) |
+| **Execution Harness & Bounded Engineering Loops** | `core/execution_harness.py`, `core/loop_controller.py`, `core/constitution_guard.py` | Beta (Tested) |
+| **Software Resources Registry (Trust-Tiered)** | `core/resource_registry.py`, `registries/resources_registry.yaml` | Beta (Tested) |
+| **Real Executable Benchmarks & Self-Evaluation** | `core/real_evaluator.py` | Beta (Tested) |
+| **28-Neuron Central Memory & Engineering Planes** | `core/multi_neuron_memory.py`, `core/browser_orchestrator.py`, `core/api_testing_engine.py`, `core/database_engine.py` | Stable (Tested) |
+
+---
+
+## Quick Start (Zero Private Dependencies)
 
 ```bash
-# Health & integrity check (verifies all skills, registries, constitution)
+# 1. Install in editable mode (or run directly with uv)
+pip install -e ".[dev]"
+
+# 2. Verify factory health and registries
 python3 factory.py doctor
-
-# List all capabilities across all tiers (Tier 0 Core to Tier 3 Domain)
-python3 factory.py list
-
-# Search capabilities
-python3 factory.py search "quant"
-python3 factory.py search "websocket"
-
-# Inspect detailed capability metadata
-python3 factory.py inspect codegraph
-
-# Bootstrap the factory into any target project
-python3 factory.py init /path/to/my-new-project --domain quantitative-finance
-
-# Validate against formal JSON schema
 python3 factory.py validate
 
-# Comprehensive capability audit
-python3 factory.py audit
+# 3. Classify a task & select a quota-aware model
+python3 factory.py classify "Design PostgreSQL migration and RBAC security audit"
+python3 factory.py route-model "Refactor legacy billing module" --conserve-quota
+
+# 4. Register any external software product & assess real repository maturity
+python3 factory.py intake register --name "Demo Service" --mode BROWNFIELD --category rest-api-platform --path /path/to/repo
+python3 factory.py assess /path/to/repo
+
+# 5. Assemble a tiered, budget-bounded context brief
+python3 factory.py context-pack "Fix webhook signature validation" --product demo-service --budget 1800
+
+# 6. Inspect the 11 universal production lines & composable product profiles
+python3 factory.py lines list
+python3 factory.py lines profiles
+
+# 7. Run pre-execution harness checks & real self-evaluations
+python3 factory.py harness --action-desc "Run unit tests" --command "pytest tests/"
+python3 factory.py self-eval
 ```
 
 ---
 
-## 🧰 Key Subsystems & Registries
+## Testing & Continuous Integration
 
-| Subsystem | Location | Description |
-| :--- | :--- | :--- |
-| **Capability Registry** | `registries/capability_registry.yaml` | Canonical index of all tools, libraries, engines, and frameworks. |
-| **MCP Registry** | `registries/mcp_registry.yaml` | Machine-readable manifest of verified MCP servers (`codegraph`, `gortex`, `playwright`, `ziplime`, `github`, etc.). |
-| **Domain Packs** | `domains/` | Modular packs: `quantitative-finance`, `ai-ml`, `web-fullstack`, `security-redteam`, `automation-osint`. |
-| **Raw Materials** | `raw-materials/` | Production-ready blueprints: Auth (JWT/RBAC), Realtime (WebSocket/Redis), Trading Risk Engine, RAG, Email. |
-| **Multi-Agent Adapters** | `adapters/` | Seamless integrations for Antigravity, Claude Code (`ecc@ecc`), Codex, Cursor, OpenCode, and Copilot. |
-| **Universal Toolbox** | `TOOLBOX.md` | Catalog of 207+ starred open-source engines, quant toolkits, scraping frameworks, and AI harnesses. |
-| **Context Engine** | `context-engine/skill_selector.py` | Smart Skill Router matching queries with exact required skills, MCPs, and tools. |
-| **Supreme Governance** | `constitution/CONSTITUTION.md` | Non-negotiable architectural boundaries, naming conventions, and service isolation rules. |
-
----
-
-## 🔬 Testing & Continuous Verification
-
-Run the test suite:
 ```bash
-pytest tests/ -v
+# Run full test suite with uv (no global pip pollution)
+uv run --with pytest --with pyyaml --with pyjwt pytest tests/ -v
 ```
 
-Automated GitHub Actions CI runs on every push: `.github/workflows/factory-ci.yml`.
+Automated CI runs via `.github/workflows/ci.yml` on Python 3.11 and 3.12.
+
+---
+
+## Architecture & Governance Documentation
+
+- **System Architecture:** `architecture/system-architecture.md`
+- **Phase Zero Discovery Audit:** `architecture/DISCOVERY_REPORT.md`
+- **Integration Contracts:** `architecture/integration-contracts.md`
+- **Decision Records:** `architecture/decision-records/`
+- **Open-Source Release Strategy:** `docs/OPEN_SOURCE_RELEASE_STRATEGY.md`
+- **Contributing & Security:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`

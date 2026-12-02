@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "software-factory"
+version = "3.0.0a1"
+description = "Universal, product-agnostic AI-native software engineering intelligence platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "PyJWT>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+software-factory = "factory:main"
+
+[tool.setuptools]
+py-modules = ["factory"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "mcp*", "adapters*", "capabilities*", "raw_materials*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
