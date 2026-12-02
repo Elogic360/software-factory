@@ -20,7 +20,9 @@ from pathlib import Path
 
 from core.artifact_manager import ArtifactManager
 from core.context_pipeline import ContextAssemblyPipeline
+from core.contribution_provenance import ContributionProvenanceEngine
 from core.execution_harness import ExecutionHarness
+from core.extension_framework import ExtensionManager
 from core.intelligence_engine import ModelRoutingEngine, TaskClassifier
 from core.knowledge_graph import KnowledgeGraph
 from core.maturity_assessor import MaturityAssessor
@@ -84,6 +86,17 @@ def register_universal_subcommands(subparsers) -> None:
 
     p_se = subparsers.add_parser("self-eval", help="Run real executable factory benchmarks & self-engineering audit")
     p_se.set_defaults(func=cmd_self_eval)
+
+    p_prov = subparsers.add_parser("provenance", help="Inspect, validate, or audit contribution provenance records")
+    p_prov.add_argument("action", nargs="?", default="audit", choices=["audit", "validate-dco", "history"])
+    p_prov.add_argument("--message", default="", help="Commit message for DCO validation")
+    p_prov.add_argument("--namespace", help="Optional namespace filter")
+    p_prov.set_defaults(func=cmd_provenance)
+
+    p_ext = subparsers.add_parser("extensions", help="Discover, validate, or list production-line extensions")
+    p_ext.add_argument("action", nargs="?", default="list", choices=["list", "discover"])
+    p_ext.add_argument("--dir", dest="search_dir", default="examples/extensions", help="Directory to scan for extension.yaml")
+    p_ext.set_defaults(func=cmd_extensions)
 
 
 def cmd_classify(args) -> int:
@@ -184,4 +197,31 @@ def cmd_harness(args) -> int:
 def cmd_self_eval(args) -> int:
     report = RealFactoryEvaluator().run_all()
     print(json.dumps(report, indent=2))
+    return 0
+
+
+def cmd_provenance(args) -> int:
+    eng = ContributionProvenanceEngine()
+    if args.action == "validate-dco":
+        res = eng.validate_dco_signoff(args.message)
+        print(json.dumps(res, indent=2))
+        return 0 if res["signed_off"] else 1
+    if args.action == "history":
+        hist_path = Path(__file__).resolve().parent.parent / "provenance" / "historical_contributions.json"
+        if not hist_path.exists():
+            print(json.dumps({"error": "historical_contributions.json not found"}, indent=2))
+            return 1
+        print(hist_path.read_text(encoding="utf-8"))
+        return 0
+    print(json.dumps(eng.export_audit_summary(namespace=args.namespace), indent=2))
+    return 0
+
+
+def cmd_extensions(args) -> int:
+    mgr = ExtensionManager()
+    if args.action == "discover":
+        found = mgr.discover_extensions(Path(args.search_dir))
+        print(json.dumps(found, indent=2))
+        return 0 if all(item["valid"] for item in found) else 1
+    print(json.dumps(mgr.list_registered(), indent=2))
     return 0
