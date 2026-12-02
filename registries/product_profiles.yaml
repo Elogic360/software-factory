@@ -1,0 +1,165 @@
+# Software Factory — Universal Product Profiles & Reusable Configuration Templates
+#
+# Profiles are composable starting configurations, NOT rigid templates.
+# Multiple production lines can be combined cleanly for multi-domain products.
+
+registry_version: "1.0.0"
+
+profiles:
+  saas-platform:
+    category: "SaaS Platform"
+    default_risk_tier: "HIGH"
+    supported_technologies: ["TypeScript", "React", "Next.js", "Python/FastAPI", "Node.js", "PostgreSQL", "Redis", "Docker"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "frontend-engineering"
+      - "backend-engineering"
+      - "database-data-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+      - "maintenance-continuous"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE", "PRODUCTION"]
+    required_skills: ["prd-authoring", "architect-principal", "api-design", "security-audit", "testing-e2e"]
+
+  fintech-platform:
+    category: "Financial Technology Platform"
+    default_risk_tier: "CRITICAL"
+    supported_technologies: ["TypeScript", "Python/FastAPI", "PostgreSQL", "TimescaleDB", "Redis", "Docker", "Kubernetes"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "frontend-engineering"
+      - "backend-engineering"
+      - "database-data-engineering"
+      - "ai-ml-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+      - "maintenance-continuous"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE", "PRODUCTION"]
+    required_skills: ["architect-principal", "database-postgresql", "security-audit", "testing-e2e", "im-release-gate"]
+
+  ecommerce-platform:
+    category: "E-Commerce Platform"
+    default_risk_tier: "HIGH"
+    supported_technologies: ["TypeScript", "React", "Next.js", "Python", "Node.js", "PostgreSQL", "Redis"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "frontend-engineering"
+      - "backend-engineering"
+      - "database-data-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE", "PRODUCTION"]
+    required_skills: ["api-design", "security-audit", "accessibility", "testing-e2e"]
+
+  rest-api-platform:
+    category: "REST API Platform"
+    default_risk_tier: "MEDIUM"
+    supported_technologies: ["Python/FastAPI", "Go", "Rust", "Node.js", "PostgreSQL", "OpenAPI"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "backend-engineering"
+      - "database-data-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE"]
+    required_skills: ["api-design", "backend-fastapi", "database-postgresql", "security-review"]
+
+  ai-application:
+    category: "AI-Powered Application"
+    default_risk_tier: "HIGH"
+    supported_technologies: ["Python", "TypeScript", "pgvector", "Qdrant", "LLM APIs", "MCP"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "ai-ml-engineering"
+      - "backend-engineering"
+      - "frontend-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE"]
+    required_skills: ["context-engineering", "eval-harness", "security-audit"]
+
+  data-platform:
+    category: "Data-Intensive Platform"
+    default_risk_tier: "HIGH"
+    supported_technologies: ["Python", "PostgreSQL", "ClickHouse", "dbt", "Airflow", "Spark", "Iceberg"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "database-data-engineering"
+      - "ai-ml-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE"]
+    required_skills: ["database-postgresql", "database-migrations", "performance-engineering"]
+
+  developer-tooling:
+    category: "Developer Tooling / CLI / SDK"
+    default_risk_tier: "MEDIUM"
+    supported_technologies: ["Python", "TypeScript", "Go", "Rust", "GitHub Actions"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "backend-engineering"
+      - "testing-qa"
+      - "security-engineering"
+      - "maintenance-continuous"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "SECURITY", "RELEASE"]
+    required_skills: ["tdd-workflow", "code-review", "security-review"]
+
+  enterprise-application:
+    category: "Enterprise Application"
+    default_risk_tier: "HIGH"
+    supported_technologies: ["TypeScript", "Python", "Java", "PostgreSQL", "Kubernetes", "SSO/OIDC"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "frontend-engineering"
+      - "backend-engineering"
+      - "database-data-engineering"
+      - "security-engineering"
+      - "testing-qa"
+      - "infrastructure-devops"
+      - "modernization-refactoring"
+      - "maintenance-continuous"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE", "PRODUCTION"]
+    required_skills: ["architect-principal", "security-audit", "devops-engineer"]
+
+  mobile-application:
+    category: "Mobile Application"
+    default_risk_tier: "MEDIUM"
+    supported_technologies: ["Flutter", "React Native", "Swift", "Kotlin", "REST/GraphQL"]
+    production_lines:
+      - "product-discovery"
+      - "architecture"
+      - "frontend-engineering"
+      - "backend-engineering"
+      - "testing-qa"
+      - "security-engineering"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE"]
+    required_skills: ["accessibility", "api-design", "testing-e2e"]
+
+  distributed-system:
+    category: "Distributed System / Microservices"
+    default_risk_tier: "CRITICAL"
+    supported_technologies: ["Go", "Rust", "Python", "gRPC", "Kafka/NATS", "PostgreSQL", "Kubernetes", "OpenTelemetry"]
+    production_lines:
+      - "architecture"
+      - "backend-engineering"
+      - "database-data-engineering"
+      - "infrastructure-devops"
+      - "security-engineering"
+      - "testing-qa"
+      - "maintenance-continuous"
+    required_gates: ["REQUIREMENTS", "ARCHITECTURE", "IMPLEMENTATION", "INTEGRATION", "SECURITY", "RELEASE", "PRODUCTION"]
+    required_skills: ["architect-principal", "kubernetes-ops", "performance-engineering", "security-audit"]

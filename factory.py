@@ -1402,6 +1402,10 @@ def main():
     p_ctrl = subparsers.add_parser("control-room", help="Launch Central Control Room dashboard")
     p_ctrl.set_defaults(func=cmd_control_room)
 
+    # Universal Intelligence, Knowledge Graph, Intake, Maturity, Production Lines & Self-Eval
+    from core.universal_cli import register_universal_subcommands
+    register_universal_subcommands(subparsers)
+
     args = parser.parse_args()
     if not hasattr(args, "func"):
         parser.print_help()
