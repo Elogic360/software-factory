@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Software Factory in research or engineering publications, please cite it using this metadata."
+title: "Software Factory: Universal AI-Native Software Engineering Platform"
+version: "3.0.0-alpha.1"
+date-released: "2026-12-03"
+license: "Apache-2.0"
+repository-code: "https://github.com/Elogic360/software-factory"
+authors:
+  - name: "Elogic360"
+    alias: "elogic360"
+keywords:
+  - "software-factory"
+  - "agentic-engineering"
+  - "multi-agent-orchestration"
+  - "knowledge-graph"
+  - "contribution-provenance"
+  - "model-routing"

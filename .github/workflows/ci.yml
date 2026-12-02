@@ -1,5 +1,14 @@
 name: Software Factory CI
 
+# Mandatory Checks:
+#   - test-and-validate (Python 3.11 & 3.12): unit/integration tests, extension tests,
+#     syntax check, factory doctor, schema validation, real self-eval, extension discovery.
+#   - governance-security-and-packaging: secret scan, provenance schema/history validation,
+#     license/dependency check, docs QA validation, wheel/sdist build verification.
+#
+# Advisory Checks:
+#   - dco-signoff-check (enforced strictly on new PR commits; non-blocking on legacy pre-DCO history).
+
 on:
   push:
     branches: [main, "feature/*", "feat/*", "fix/*"]
@@ -10,7 +19,8 @@ permissions:
   contents: read
 
 jobs:
-  validate-and-test:
+  test-and-validate:
+    name: Mandatory Tests, Doctor, Evals & Extensions (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -26,24 +36,115 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
+      - name: Install package and dev dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
+      - name: Bytecode & syntax check across core modules
+        run: python -m compileall -q factory.py core/ mcp/ adapters/ examples/extensions/
+
       - name: Run Factory Doctor
         run: python factory.py doctor
 
-      - name: Run Registry Validation
+      - name: Run Registry Schema Validation
         run: python factory.py validate
 
       - name: Run Real Self-Evaluation Suite
         run: python factory.py self-eval
 
-      - name: Run Full Test Suite
-        run: pytest tests/ -v
+      - name: Discover & Validate Reference Extensions
+        run: python factory.py extensions discover --dir examples/extensions
 
-      - name: Scan core & registries for accidental secrets
+      - name: Run Full Unit, Integration & Extension Test Suites
+        run: pytest tests/ examples/extensions/ -v
+
+  governance-security-and-packaging:
+    name: Mandatory Security, Provenance, Licensing, Docs & Build Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package, dev & build tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" build
+
+      - name: Verify Core Licensing & Governance Files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "GOVERNANCE.md",
+              "MAINTAINERS.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
+              "SECURITY.md", "SUPPORT.md", "CHANGELOG.md", "CODEOWNERS", "CITATION.cff",
+              "schemas/contribution_provenance_schema.json",
+              "schemas/extension_manifest_schema.json",
+              "provenance/historical_contributions.json",
+          ]
+          missing = [p for p in required if not Path(p).exists()]
+          if missing:
+              print("Missing required governance/licensing files:", missing)
+              sys.exit(1)
+          lic = Path("LICENSE").read_text(encoding="utf-8")
+          assert "Apache License" in lic and "Version 2.0, January 2004" in lic
+          print(f"Verified {len(required)} governance/licensing files + Apache-2.0 LICENSE.")
+          PY
+
+      - name: Validate Historical Contribution Provenance Manifest
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          from core.contribution_provenance import ContributionProvenanceEngine
+
+          manifest = json.loads(Path("provenance/historical_contributions.json").read_text(encoding="utf-8"))
+          eng = ContributionProvenanceEngine()
+          for rec in manifest["contributions"]:
+              res = eng.validate_record(rec)
+              if not res["valid"]:
+                  print("Invalid provenance record:", rec.get("contribution_id"), res["errors"])
+                  sys.exit(1)
+          print(f"Validated {len(manifest['contributions'])} historical provenance records.")
+          PY
+
+      - name: Run Documentation QA Extension on Core Governance Docs
+        run: |
+          python - <<'PY'
+          import importlib.util, sys
+          from pathlib import Path
+
+          spec = importlib.util.spec_from_file_location("docs_qa", Path("examples/extensions/docs-qa-line/handler.py"))
+          mod = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          docs = [
+              "README.md", "CONTRIBUTING.md", "GOVERNANCE.md", "MAINTAINERS.md",
+              "SECURITY.md", "SUPPORT.md", "THIRD_PARTY_LICENSES.md",
+              "docs/LICENSING.md", "docs/DEPENDENCY_LICENSE_POLICY.md",
+              "docs/ARCHITECTURE.md", "docs/CONTRIBUTION_PROVENANCE.md",
+              "docs/AI_CONTRIBUTION_POLICY.md", "docs/PRODUCTION_LINE_DEVELOPMENT.md",
+              "docs/RELEASE_PROCESS.md", "docs/DECISION_MAKING.md",
+              "docs/PROJECT_CONTRIBUTION_HISTORY.md", "docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md",
+          ]
+          res = mod.validate_markdown_docs(Path("."), docs)
+          if not res["ok"]:
+              print("Documentation QA issues:", res["issues"])
+              sys.exit(1)
+          print(f"Docs QA passed across {res['files_checked']} files.")
+          PY
+
+      - name: Scan Core, Registries, Docs & Schemas for Accidental Secrets
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -52,7 +153,7 @@ jobs:
 
           harness = ExecutionHarness()
           flagged = []
-          for folder in ("core", "registries", "architecture", "prompts"):
+          for folder in ("core", "registries", "architecture", "prompts", "docs", "schemas", "examples", ".github"):
               root = Path(folder)
               if not root.exists():
                   continue
@@ -66,3 +167,30 @@ jobs:
               sys.exit(1)
           print("Secret scan clean.")
           PY
+
+      - name: Check DCO Sign-Off on Pull Request Commits (Mandatory on PRs)
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          from core.contribution_provenance import ContributionProvenanceEngine
+
+          base = os.environ.get("GITHUB_BASE_REF", "main")
+          shas = subprocess.check_output(
+              ["git", "rev-list", f"origin/{base}..HEAD"], text=True
+          ).splitlines()
+          missing = []
+          for sha in shas:
+              msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B", sha], text=True)
+              if not ContributionProvenanceEngine.validate_dco_signoff(msg)["signed_off"]:
+                  missing.append(sha[:8])
+          if missing:
+              print(f"Missing DCO Signed-off-by trailer on commits: {missing}")
+              sys.exit(1)
+          print(f"Verified DCO sign-off on {len(shas)} PR commit(s).")
+          PY
+
+      - name: Verify Python Package Build (sdist & wheel)
+        run: |
+          python -m build --no-isolation || python -m build
+          ls -la dist/

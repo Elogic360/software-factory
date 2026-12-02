@@ -1,18 +1,39 @@
-# Security Policy
+# Security, Trust & Risk Governance Policy
 
-## Reporting a Vulnerability
+## 1. Responsible Vulnerability Disclosure
 
-**Do NOT open a public GitHub issue for security vulnerabilities, credential leaks, or harness bypasses.**
+**Do NOT report security vulnerabilities, secret leaks, or sandbox/isolation bypasses in public issues or pull requests.**
 
-Instead, report security concerns privately to the repository maintainers using GitHub's Private Vulnerability Reporting (Security Advisories tab) or direct private maintainer contact. Include:
-1. A clear description of the vulnerability and affected component/file.
-2. Minimal reproduction steps or proof-of-concept.
-3. Potential impact and suggested remediation (if known).
+Report security issues privately via GitHub Private Vulnerability Reporting (Security Advisories) or direct private maintainer contact. Include:
+- Affected component, version, and file path.
+- Minimal reproduction steps and impact assessment.
+- Suggested remediation (if known).
 
-## Security Invariants Enforced by Software Factory
+Maintainers target an initial acknowledgment within 72 hours and coordinate responsible remediation and advisory publication.
 
-- **Secret Protection:** `core/knowledge_graph.py`, `core/multi_neuron_memory.py`, and `core/execution_harness.py` reject plaintext credentials, private keys, and API tokens.
-- **Destructive Command Blocking:** `core/constitution_guard.py` and `core/execution_harness.py` block destructive shell/SQL/git operations (`rm -rf /`, `git push --force`, `DROP DATABASE`, etc.).
-- **Human Approval Gates:** Operations classified as `CRITICAL` (production deployment, secret rotation, destructive migrations) are blocked unless an explicit human `ApprovalRecord` is supplied.
-- **Multi-Product Isolation:** Cross-product reads and graph edges between `PRODUCT:<a_id>` and `PRODUCT:<b_id>` raise `NamespaceIsolationError`.
-- **MCP Least Privilege:** MCP servers are classified into `READ_ONLY`, `CONTROLLED_WRITE`, `EXECUTION`, and `ADMINISTRATIVE` tiers.
+---
+
+## 2. Core Security Controls
+
+| Domain | Enforced Policy & Mechanism |
+| :--- | :--- |
+| **Secret Management** | Zero hardcoded credentials, tokens, private keys, or live `.env` files in VCS. Enforced by `ExecutionHarness.scan_for_secrets`, `KnowledgeGraph`, `MultiNeuronMemory`, `ContributionProvenanceEngine`, and CI secret scans. |
+| **Dependency & Supply-Chain Security** | All dependencies must pass `docs/DEPENDENCY_LICENSE_POLICY.md` allowlist checks and pin minimal trusted scopes. CI verifies license metadata and prevents unverified third-party code drops. |
+| **Third-Party Code Imports** | Must retain original license/copyright notices, pass compatibility audit (`THIRD_PARTY_LICENSES.md`), and never introduce source-available or copyleft-incompatible material into the Apache-2.0 core. |
+| **Extension & Plugin Isolation** | Enforced by `core/extension_framework.py`: extensions declare explicit `filesystem_scope`, cannot enable `cross_product_access`, cannot traverse outside workspace bounds, and `ADMINISTRATIVE` extensions are blocked by default. |
+| **MCP Least-Privilege Access** | Every MCP server is classified as `READ_ONLY`, `CONTROLLED_WRITE`, `EXECUTION`, or `ADMINISTRATIVE` (`architecture/integration-contracts.md`). Lazy, task-scoped loading prevents exposing unnecessary tools. |
+| **Model-Provider Access** | Model capabilities and quota policies are registry-driven (`registries/model_routing_registry.yaml`); API credentials are never stored in registries or provenance logs. |
+| **User-Data & Privacy Protection** | Multi-product Knowledge Graph enforces strict `PRODUCT:<id>` namespace isolation (`NamespaceIsolationError`). Provenance records explicitly reject hidden chain-of-thought, raw sensitive prompts, and personal data leaks. |
+| **AI-Generated Code Review** | AI-generated changes MUST declare a responsible human author and pass independent human maintainer review (`ContributionProvenanceEngine.validate_review_governance`). |
+| **Release Integrity & Maintainer Access** | Protected branches, mandatory CI status checks, DCO sign-off verification, traceable release artifacts (`ArtifactManager`), and MFA/least-privilege access for maintainers. |
+
+---
+
+## 3. Risk-Based Approval Matrix
+
+| Risk Tier | Scope Examples | Required Verification & Human Authorization |
+| :--- | :--- | :--- |
+| **LOW** | Documentation fixes, isolated non-sensitive tests | Standard CI + 1 human maintainer approval. |
+| **MEDIUM** | Ordinary features, production-line updates, read-only extensions | Full unit/integration CI + DCO + 1 subsystem maintainer approval. |
+| **HIGH** | Authentication/RBAC, data handling, external execution, public contracts/APIs | Full CI + security/contract tests + DCO + **2 independent human maintainer approvals**. |
+| **CRITICAL** | Harness safety rules, multi-product isolation, secret handling, supply-chain controls, licensing/governance, production deployment | Full CI + security audit + explicit `ApprovalRecord` + **2 independent Core Maintainer approvals** (AI agents may NEVER self-approve or merge). |

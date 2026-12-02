@@ -6,4 +6,6 @@ __pycache__/
 .venv/
 *.egg-info/
 uv.lock
+dist/
+build/
 

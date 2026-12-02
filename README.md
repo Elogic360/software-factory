@@ -6,7 +6,7 @@
 
 ## Status & Release Maturity
 
-- **Version:** `3.0.0-alpha.1` (Open-source preparation branch; root `LICENSE` pending owner approval)
+- **Version:** `3.0.0-alpha.1` (Proposed License: `Apache-2.0` — see `LICENSE`, `NOTICE`, and `THIRD_PARTY_LICENSES.md` for owner sign-off and third-party/product boundary exceptions)
 - **Core Compatibility:** Python `>=3.11`, zero mandatory external database infrastructure
 - **Supported Agent Runtimes:** Antigravity (`agy`), Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode
 
@@ -76,11 +76,11 @@ Automated CI runs via `.github/workflows/ci.yml` on Python 3.11 and 3.12.
 
 ---
 
-## Architecture & Governance Documentation
+## Architecture, Governance & Open-Source Documentation
 
-- **System Architecture:** `architecture/system-architecture.md`
-- **Phase Zero Discovery Audit:** `architecture/DISCOVERY_REPORT.md`
-- **Integration Contracts:** `architecture/integration-contracts.md`
-- **Decision Records:** `architecture/decision-records/`
-- **Open-Source Release Strategy:** `docs/OPEN_SOURCE_RELEASE_STRATEGY.md`
-- **Contributing & Security:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`
+- **Architecture & Contracts:** `docs/ARCHITECTURE.md`, `architecture/system-architecture.md`, `architecture/integration-contracts.md`, `architecture/DISCOVERY_REPORT.md`
+- **Licensing & Third-Party Audit:** `LICENSE` (Apache-2.0), `NOTICE`, `THIRD_PARTY_LICENSES.md`, `docs/LICENSING.md`, `docs/DEPENDENCY_LICENSE_POLICY.md`
+- **Governance & Community:** `GOVERNANCE.md`, `MAINTAINERS.md`, `CONTRIBUTING.md` (DCO 1.1), `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `CODEOWNERS`, `CITATION.cff`, `docs/DECISION_MAKING.md`, `docs/COMMUNITY_RECOGNITION.md`
+- **AI Provenance & Contribution History:** `docs/AI_CONTRIBUTION_POLICY.md`, `docs/CONTRIBUTION_PROVENANCE.md`, `docs/PROJECT_CONTRIBUTION_HISTORY.md`, `provenance/historical_contributions.json`
+- **Extending Software Factory:** `docs/PRODUCTION_LINE_DEVELOPMENT.md`, `examples/extensions/docs-qa-line/`
+- **Security, Releases & Product Boundaries:** `SECURITY.md`, `docs/RELEASE_PROCESS.md`, `docs/OPEN_SOURCE_RELEASE_STRATEGY.md`, `docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md`, `CHANGELOG.md`
