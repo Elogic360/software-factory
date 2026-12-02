@@ -7,6 +7,8 @@ name = "software-factory"
 version = "3.0.0a1"
 description = "Universal, product-agnostic AI-native software engineering intelligence platform"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6.0",
