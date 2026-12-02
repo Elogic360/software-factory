@@ -1,0 +1,115 @@
+# Software Factory — Structured Software Resources & Research Registry
+#
+# Trust Levels (highest to lowest):
+#   - OFFICIAL: First-party official language, framework, protocol, or standard specification.
+#   - VERIFIED_INTERNAL: Audited internal architecture specs, ADRs, or constitution documents.
+#   - COMMUNITY: Reputable community guides, patterns, or open-source playbooks.
+#   - UNVERIFIED_RESEARCH: Exploratory notes or external research pending engineering verification.
+
+registry_version: "1.0.0"
+last_updated: "2026-12-03"
+
+resources:
+  - id: "res-mcp-spec"
+    name: "Model Context Protocol (MCP) Specification"
+    category: "official_documentation"
+    source: "https://modelcontextprotocol.io/specification"
+    technology: "mcp"
+    version_applicability: "2024-11-05 / 2025+"
+    description: "Official JSON-RPC 2.0 protocol specification for MCP servers, tools, resources, and security boundaries."
+    trust_level: "OFFICIAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["mcp-builder", "agent-harness-construction"]
+    related_modules: ["mcp/", "custom-mcp/", "core/mcp_runner.py"]
+
+  - id: "res-python-docs"
+    name: "Python 3 Official Documentation"
+    category: "language_reference"
+    source: "https://docs.python.org/3/"
+    technology: "python"
+    version_applicability: "3.11+"
+    description: "Official Python standard library, typing, dataclasses, sqlite3, and packaging references."
+    trust_level: "OFFICIAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["backend-fastapi", "testing-e2e"]
+    related_modules: ["core/", "factory.py", "tests/"]
+
+  - id: "res-fastapi-docs"
+    name: "FastAPI Official Documentation"
+    category: "framework_documentation"
+    source: "https://fastapi.tiangolo.com/"
+    technology: "fastapi"
+    version_applicability: "0.104+"
+    description: "Async REST API routing, Pydantic v2 validation, OpenAPI schema generation, and dependency injection."
+    trust_level: "OFFICIAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["backend-fastapi", "api-design"]
+    related_modules: ["core/api_testing_engine.py"]
+
+  - id: "res-postgresql-docs"
+    name: "PostgreSQL Official Documentation"
+    category: "database_reference"
+    source: "https://www.postgresql.org/docs/current/"
+    technology: "postgresql"
+    version_applicability: "16+"
+    description: "SQL DDL, schema isolation, indexing, transactions, WAL, backup/recovery, and query planning."
+    trust_level: "OFFICIAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["database-postgresql", "database-migrations"]
+    related_modules: ["core/database_engine.py"]
+
+  - id: "res-owasp-asvs"
+    name: "OWASP Application Security Verification Standard (ASVS)"
+    category: "security_standard"
+    source: "https://owasp.org/www-project-application-security-verification-standard/"
+    technology: "security"
+    version_applicability: "4.0+"
+    description: "Baseline security verification controls for authentication, access control, secrets, and supply chain."
+    trust_level: "OFFICIAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["security-audit", "security-review"]
+    related_modules: ["core/security_auditor.py", "core/execution_harness.py"]
+
+  - id: "res-c4-model"
+    name: "C4 Model for Software Architecture"
+    category: "architecture_pattern"
+    source: "https://c4model.com/"
+    technology: "architecture"
+    version_applicability: "universal"
+    description: "Context, Container, Component, and Code visual architecture modeling standards."
+    trust_level: "OFFICIAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["architect-principal", "drawio-diagrams"]
+    related_modules: ["core/architecture_engine.py", "architecture/"]
+
+  - id: "res-sf-system-arch"
+    name: "Software Factory Target System Architecture"
+    category: "internal_documentation"
+    source: "architecture/system-architecture.md"
+    technology: "software-factory"
+    version_applicability: "3.0.0-alpha"
+    description: "Internal authoritative architecture, subsystem responsibility matrix, and open-source boundary specification."
+    trust_level: "VERIFIED_INTERNAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["im-software-factory", "architect-principal"]
+    related_modules: ["core/", "architecture/"]
+
+  - id: "res-sf-integration-contracts"
+    name: "Software Factory Integration Contracts"
+    category: "internal_documentation"
+    source: "architecture/integration-contracts.md"
+    technology: "software-factory"
+    version_applicability: "1.0.0"
+    description: "Subject Factor, Model Provider, MCP security classification, and Git/CI portability contracts."
+    trust_level: "VERIFIED_INTERNAL"
+    date_accessed: "2026-12-03"
+    last_verified: "2026-12-03"
+    relevant_skills: ["agent-architecture-audit", "im-software-factory"]
+    related_modules: ["core/subject_factor_adapter.py", "core/intelligence_engine.py"]
