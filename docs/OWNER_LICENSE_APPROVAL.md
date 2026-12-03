@@ -44,9 +44,11 @@ Applies **exclusively** to original Software Factory code, schemas, registries, 
 
 ## 4. Owner Sign-Off Checklist
 
-- [ ] Confirm exact legal copyright holder name for `LICENSE` and `NOTICE`.
-- [ ] Confirm legal authority to license all original Software Factory files under `Apache-2.0`.
-- [ ] Authorize removal of the 24 Anthropic ToS directories + `doc-coauthoring` from the public release tree.
-- [ ] Authorize migration/removal of Integral Market-specific assets per `docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md`.
-- [ ] Authorize adoption of DCO 1.1 (`git commit -s`) as the contributor agreement.
-- [ ] Authorize pushing the release branch to `https://github.com/Elogic360/software-factory.git` and opening a PR into `main`.
+- [ ] **Approval 1 — Legal Copyright Holder & Apache-2.0 Grant:** Confirm exact legal copyright holder name for `LICENSE` and `NOTICE`, and confirm legal authority to license all original Software Factory files under `Apache-2.0`.
+- [ ] **Approval 2 — Per-Directory External Skill Migration Strategy (`docs/EXTERNAL_SKILL_MIGRATION_PLAN.md` & `docs/EXTERNAL_SKILL_INVENTORY.md`):** Approve the prioritized per-directory strategy rather than blanket deletion:
+  1. Retain & preserve attribution for the 12 verified `Apache-2.0` Anthropic skills (installable per-product via `ExternalSkillManager`).
+  2. Hold `integrations/anthropic-skills/skills/doc-coauthoring` (`UNKNOWN` license) pending upstream legal confirmation.
+  3. Replace the 24 Anthropic ToS-restricted document skill directories (`4` in `anthropic-skills` + `20` mirrored copies in `antigravity-skills`) with Apache-2.0 `core/document_workflow_adapter.py` + optional MIT/BSD tools, and authorize pruning those 24 non-redistributable directories prior to public release.
+  4. Migrate permitted non-redistributable / product-specific skills into isolated project-scoped `.software-factory/skills/` installations.
+- [ ] **Approval 3 — Integral Market Asset Migration (`docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md`):** Authorize relocating/pruning Integral Market product-specific assets prior to public release.
+- [ ] **Approval 4 — DCO 1.1 & GitHub Publication:** Authorize adoption of DCO 1.1 (`git commit -s`), pushing the release branch to `https://github.com/Elogic360/software-factory.git`, opening a PR into `main`, and any future visibility change.

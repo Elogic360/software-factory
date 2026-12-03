@@ -87,7 +87,7 @@ Executed end-to-end in a completely isolated `/tmp/sf-clean-dev-test` environmen
 ## H. Owner Approval Checklist (Required Before Public Release)
 
 1. **Legal Entity & Apache-2.0 Sign-Off (`docs/OWNER_LICENSE_APPROVAL.md`):** Confirm exact copyright holder legal name and authorize `Apache-2.0` licensing of all original code.
-2. **Authorize Removal of 24+1 Anthropic ToS/Unlicensed Directories:** Confirm pruning `integrations/anthropic-skills/skills/{docx,pdf,pptx,xlsx,doc-coauthoring}` and the 20 mirrored `*-official` dirs under `integrations/antigravity-skills/` before publishing the Git repo.
+2. **Per-Directory External Skill Migration Strategy (`docs/EXTERNAL_SKILL_MIGRATION_PLAN.md` & `docs/EXTERNAL_SKILL_INVENTORY.md`):** Approve the prioritized per-directory plan: retain 12 verified `Apache-2.0` Anthropic skills (installable per-product via `ExternalSkillManager`), hold `doc-coauthoring` (`UNKNOWN`) for upstream legal verification, replace the 24 ToS-restricted Anthropic document directories with Apache-2.0 `core/document_workflow_adapter.py`, and prune only the legally non-distributable directories before public push.
 3. **Authorize Integral Market Asset Migration (`docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md`):** Confirm relocating/pruning `intelligence/`, MT5/IMCharts/email docs & scripts, and disposition of `skills/im-*` / `skills/mt5-*`.
 4. **Authorize GitHub Push, PR & Visibility:** Confirm pushing `feature/universal-intelligence-factory` / `release/v3.0.0-rc.1` to `https://github.com/Elogic360/software-factory.git`, opening a PR into `main`, and whether/when to change repository visibility.
 5. *(Optional, Non-Blocking)* Confirm Subject Factor repository location if live adapter binding is desired (`docs/SUBJECT_FACTOR_ONBOARDING.md`).
