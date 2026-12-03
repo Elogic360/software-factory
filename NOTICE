@@ -1,9 +1,10 @@
 Software Factory — Universal AI-Native Software Engineering Platform
-Copyright 2026 Elogic360 and Software Factory Contributors
+Copyright 2026 Elogic360 (legal entity name subject to owner confirmation in
+docs/OWNER_LICENSE_APPROVAL.md) and Software Factory Contributors
 
 This product includes original software developed for the Software Factory
-open-source project (https://github.com/Elogic360/software-factory), licensed
-under the Apache License, Version 2.0 (see LICENSE).
+open-source project (https://github.com/Elogic360/software-factory), proposed
+for distribution under the Apache License, Version 2.0 (see LICENSE).
 
 ================================================================================
 SCOPE CLARIFICATION & THIRD-PARTY ATTRIBUTION NOTICES
@@ -25,20 +26,26 @@ copyright notices, as audited in THIRD_PARTY_LICENSES.md:
    Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES — Dual-licensed under
    Apache-2.0 (code) and CC-BY-4.0 (content).
 
-4. Antigravity Awesome Skills (`integrations/antigravity-skills/`)
+4. Antigravity Awesome Skills (`integrations/antigravity-skills/`, excluding
+   mirrored `*-official` Anthropic ToS directories)
    Copyright (c) 2026 Antigravity User — Dual-licensed under MIT (code) and
    CC-BY-4.0 (non-code content).
 
-5. Additional MIT-licensed vendored skill collections (`claude-skills-jeffallan`,
+5. Compatible Anthropic Apache-2.0 Skills (12 skills in
+   `integrations/anthropic-skills/skills/` carrying Apache-2.0 LICENSE.txt)
+   Copyright Anthropic, PBC — Licensed under Apache-2.0; see THIRD_PARTY_NOTICES.md.
+
+6. Additional MIT-licensed vendored collections (`claude-skills-jeffallan`,
    `claude-skills-secondsky`, `goose-skills`, `mercury-skills`, `notfair`,
    `prompt-guide`, `ui-ux-pro-max`) retain their respective copyright notices
    in their subdirectories (see THIRD_PARTY_LICENSES.md).
 
 OWNERSHIP & LICENSING EXCEPTION NOTICE:
-- `integrations/anthropic-skills/skills/{docx,pdf,pptx,xlsx}` contains
-  source-available (non-open-source) materials owned by Anthropic and is NOT
-  covered by the Apache-2.0 license grant. It must be excluded/removed prior
-  to public open-source distribution.
+- 24 Anthropic Terms-of-Service / source-available skill directories
+  (`integrations/anthropic-skills/skills/{docx,pdf,pptx,xlsx}` and 20 mirrored
+  `*-official` directories under `integrations/antigravity-skills/`) plus
+  `integrations/anthropic-skills/skills/doc-coauthoring` are NOT covered by
+  Apache-2.0 and must be excluded/removed prior to public distribution.
 - Integral Market product-specific assets documented in
   `docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md` are excluded from the Apache-2.0
   open-source core pending owner extraction.

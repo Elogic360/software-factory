@@ -1,5 +1,6 @@
-factory_version: "2.0.0"
-integral_market_root: ".."
+factory_version: "3.0.0-rc.1"
+workspace_root: "."
+registered_products_dir: "./projects/registered"
 skills_root: "./skills"
 mcp_root: "./mcp"
 custom_mcp_root: "./custom-mcp"
