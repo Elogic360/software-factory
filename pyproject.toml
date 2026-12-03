@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "software-factory"
-version = "3.0.0a1"
+version = "3.0.0rc1"
 description = "Universal, product-agnostic AI-native software engineering intelligence platform"
 readme = "README.md"
 license = "Apache-2.0"

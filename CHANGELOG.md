@@ -3,6 +3,20 @@
 All notable changes to **Software Factory** are documented in this file.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [3.0.0-rc.1] - 2026-12-03
+
+### Added
+- **Release Readiness & Compliance (`v3.0.0-rc.1`):**
+  - Added `core/license_auditor.py` (exhaustive repo + `.whl`/`.tar.gz` license & isolation scanner catching all 24 Anthropic ToS directories while verifying 12 Apache-2.0 Anthropic skills and 0 GPL/AGPL files).
+  - Added Apache-2.0 `core/document_workflow_adapter.py` (stdlib OOXML DOCX/PPTX/XLSX + PDF inspector + optional MIT/BSD backend probing).
+  - Added non-destructive `scripts/prepare_public_tree.py` public export staging script verified in an isolated clean-install test.
+  - Added `docs/OWNER_LICENSE_APPROVAL.md`, `docs/SUBJECT_FACTOR_ONBOARDING.md`, `docs/FINAL_RELEASE_READINESS_REPORT.md`, and complete `release/v3.0.0-rc.1/` evidence artifacts (`RELEASE_NOTES.md`, `PROPOSED_PR.md`, `SHA256SUMS.txt`, `PACKAGE_MANIFEST.txt`, `DEPENDENCY_LICENSE_MANIFEST.json`, `SECURITY_SCAN_REPORT.json`, `PROVENANCE_SUMMARY.json`).
+  - Hardened `core/capability_installer.py` with isolated subprocess health-check execution (explicit permission gate, sanitized env, temp dir cleanup, timeouts, Apache-2.0 license allowlist), added `GoldenProjectRunner.verify_scaffolded_archetype()`, and tagged `RealFactoryEvaluator` vs legacy `EvalHarness` metric classifications explicitly.
+  - Expanded automated tests to 113 passing checks (`tests/test_release_readiness_workstreams.py`) and upgraded `.github/workflows/ci.yml` to audit built wheel/sdist archives.
+
+### Changed
+- Decoupled `FACTORY.yaml` from `integral_market_root: ".."` to product-agnostic `workspace_root: "."` and `registered_products_dir: "./projects/registered"`.
+
 ## [3.0.0-alpha.1] - 2026-12-03
 
 ### Added
