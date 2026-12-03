@@ -22,6 +22,7 @@ from core.artifact_manager import ArtifactManager
 from core.context_pipeline import ContextAssemblyPipeline
 from core.contribution_provenance import ContributionProvenanceEngine
 from core.execution_harness import ExecutionHarness
+from core.execution_isolation import RuntimeIsolationEngine
 from core.extension_framework import ExtensionManager
 from core.external_skill_manager import (
     ExternalSkillManager,
@@ -30,6 +31,7 @@ from core.external_skill_manager import (
     SkillSourceError,
 )
 from core.intelligence_engine import ModelRoutingEngine, TaskClassifier
+from core.runtime_permissions import PROFILE_REGISTRY
 from core.knowledge_graph import KnowledgeGraph
 from core.maturity_assessor import MaturityAssessor
 from core.product_intake import ProductIntakeEngine
@@ -103,6 +105,10 @@ def register_universal_subcommands(subparsers) -> None:
     p_ext.add_argument("action", nargs="?", default="list", choices=["list", "discover"])
     p_ext.add_argument("--dir", dest="search_dir", default="examples/extensions", help="Directory to scan for extension.yaml")
     p_ext.set_defaults(func=cmd_extensions)
+
+    p_iso = subparsers.add_parser("isolation", help="Probe host OS isolation capabilities and runtime permission profiles")
+    p_iso.add_argument("action", nargs="?", default="probe", choices=["probe", "profiles"])
+    p_iso.set_defaults(func=cmd_isolation)
 
 
 def cmd_classify(args) -> int:
@@ -230,6 +236,14 @@ def cmd_extensions(args) -> int:
         print(json.dumps(found, indent=2))
         return 0 if all(item["valid"] for item in found) else 1
     print(json.dumps(mgr.list_registered(), indent=2))
+    return 0
+
+
+def cmd_isolation(args) -> int:
+    if args.action == "profiles":
+        print(json.dumps({k: v.to_dict() for k, v in PROFILE_REGISTRY.items()}, indent=2))
+        return 0
+    print(json.dumps(RuntimeIsolationEngine.probe_host_capabilities(), indent=2))
     return 0
 
 

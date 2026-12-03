@@ -27,7 +27,11 @@ software-factory = "factory:main"
 py-modules = ["factory"]
 
 [tool.setuptools.packages.find]
-include = ["core*", "mcp*", "adapters*", "capabilities*", "raw_materials*"]
+include = ["core*", "mcp*", "adapters*", "capabilities*", "raw_materials*", "registries*", "prompts*"]
+
+[tool.setuptools.package-data]
+registries = ["*.yaml", "*.json"]
+prompts = ["*.md", "templates/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

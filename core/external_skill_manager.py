@@ -31,6 +31,8 @@ from typing import Any, Dict, List, Optional, Tuple
 import yaml
 
 from core.constitution_guard import ConstitutionGuard
+from core.execution_isolation import RuntimeIsolationEngine
+from core.runtime_permissions import validate_runtime_authorization
 from core.security_auditor import SecurityAuditor
 from core.skill_policy_engine import SkillPolicyEngine
 
@@ -173,9 +175,68 @@ class LocalDirectorySkillAdapter(SkillSourceAdapter):
 
 
 class GitRepositorySkillAdapter(SkillSourceAdapter):
-    """Acquires skills from a Git repository URL (or local bare/git repo) pinned to an immutable commit SHA."""
+    """
+    Acquires skills from a Git repository URL (HTTPS or local git repo) pinned to an
+    immutable commit SHA or resolved tag. Uses GIT_TERMINAL_PROMPT=0 to fail cleanly
+    on auth/network errors without hanging or scraping.
+    """
 
     source_type = "git_repository"
+
+    @staticmethod
+    def _git_env() -> Dict[str, str]:
+        env = dict(os.environ)
+        env["GIT_TERMINAL_PROMPT"] = "0"
+        env["GIT_ASKPASS"] = "true"
+        return env
+
+    @staticmethod
+    def _classify_git_error(stderr: str, timed_out: bool = False) -> str:
+        if timed_out:
+            return "NETWORK_TIMEOUT"
+        low = (stderr or "").lower()
+        if any(k in low for k in ("authentication failed", "could not read username", "permission denied", "403", "401")):
+            return "AUTH_FAILURE"
+        if any(k in low for k in ("could not resolve host", "unable to access", "connection refused", "network is unreachable")):
+            return "NETWORK_UNAVAILABLE"
+        if any(k in low for k in ("repository not found", "does not appear to be a git repository", "not found")):
+            return "REPO_UNAVAILABLE"
+        if any(k in low for k in ("did not match any file", "pathspec", "not a commit", "invalid reference")):
+            return "REF_NOT_FOUND"
+        return "GIT_SOURCE_ERROR"
+
+    @classmethod
+    def validate_repo_url(cls, repo_url: str) -> None:
+        url = (repo_url or "").strip()
+        if not url:
+            raise SkillSourceError("INVALID_URL: Empty git repository URL.")
+        allowed_prefixes = ("https://", "file://", "/")
+        if not url.startswith(allowed_prefixes):
+            raise SkillSourceError(
+                f"INVALID_URL: Unsupported git URL scheme in '{url}'. Allowed: https://, file://, or absolute local path."
+            )
+
+    def resolve_remote_ref(self, source_uri: str, ref: str = "HEAD", timeout_seconds: float = 15.0) -> str:
+        """Resolves a tag, branch, or HEAD on a remote/local Git repo to an immutable commit SHA."""
+        repo_url = source_uri.split("#", 1)[0]
+        self.validate_repo_url(repo_url)
+        try:
+            proc = subprocess.run(
+                ["git", "ls-remote", repo_url, ref],
+                env=self._git_env(),
+                capture_output=True,
+                text=True,
+                timeout=timeout_seconds,
+            )
+            if proc.returncode != 0:
+                code = self._classify_git_error(proc.stderr)
+                raise SkillSourceError(f"{code}: Unable to resolve '{ref}' on '{repo_url}': {proc.stderr.strip()}")
+            lines = [l.strip() for l in proc.stdout.splitlines() if l.strip()]
+            if not lines:
+                raise SkillSourceError(f"REF_NOT_FOUND: Ref '{ref}' not found on '{repo_url}'.")
+            return lines[0].split()[0]
+        except subprocess.TimeoutExpired as exc:
+            raise SkillSourceError(f"NETWORK_TIMEOUT: Timed out querying '{repo_url}'.") from exc
 
     def inspect_source(self, source_uri: str, pinned_revision: Optional[str] = None) -> Dict[str, Any]:
         with tempfile.TemporaryDirectory(prefix="sf_git_inspect_") as tmp:
@@ -186,35 +247,52 @@ class GitRepositorySkillAdapter(SkillSourceAdapter):
             local["immutable_revision"] = commit_sha
             return local
 
-    def fetch_to_staging(self, source_uri: str, staging_dir: Path, pinned_revision: Optional[str] = None) -> Tuple[Path, str]:
+    def fetch_to_staging(
+        self,
+        source_uri: str,
+        staging_dir: Path,
+        pinned_revision: Optional[str] = None,
+        timeout_seconds: float = 30.0,
+    ) -> Tuple[Path, str]:
         dest = staging_dir / "git_skill"
-        # Supports optional `repo_url#subdir` syntax
         repo_url, subdir = (source_uri.split("#", 1) + [""])[:2]
+        self.validate_repo_url(repo_url)
         try:
-            subprocess.run(
+            proc = subprocess.run(
                 ["git", "clone", "--quiet", repo_url, str(dest)],
-                check=True,
+                env=self._git_env(),
                 capture_output=True,
                 text=True,
-                timeout=30,
+                timeout=timeout_seconds,
             )
+            if proc.returncode != 0:
+                code = self._classify_git_error(proc.stderr)
+                raise SkillSourceError(f"{code}: Git clone failed for '{repo_url}': {proc.stderr.strip()}")
+
             if pinned_revision:
-                subprocess.run(
+                co = subprocess.run(
                     ["git", "-C", str(dest), "checkout", "--quiet", pinned_revision],
-                    check=True,
+                    env=self._git_env(),
                     capture_output=True,
                     text=True,
                     timeout=15,
                 )
+                if co.returncode != 0:
+                    code = self._classify_git_error(co.stderr)
+                    raise SkillSourceError(f"{code}: Git checkout '{pinned_revision}' failed: {co.stderr.strip()}")
+
             commit_sha = subprocess.check_output(
                 ["git", "-C", str(dest), "rev-parse", "HEAD"],
                 text=True,
                 timeout=5,
             ).strip()
+        except subprocess.TimeoutExpired as exc:
+            raise SkillSourceError(f"NETWORK_TIMEOUT: Git acquisition timed out for '{repo_url}'.") from exc
+        except SkillSourceError:
+            raise
         except Exception as exc:
-            raise SkillSourceError(f"Git acquisition failed for '{source_uri}': {exc}") from exc
+            raise SkillSourceError(f"GIT_SOURCE_ERROR: Git acquisition failed for '{source_uri}': {exc}") from exc
 
-        # Remove .git metadata before hashing/installing
         git_meta = dest / ".git"
         if git_meta.exists():
             shutil.rmtree(git_meta)
@@ -225,7 +303,7 @@ class GitRepositorySkillAdapter(SkillSourceAdapter):
         except ValueError as exc:
             raise SkillSecurityError(f"Subdir '{subdir}' escapes git clone root.") from exc
         if not target.exists():
-            raise SkillSourceError(f"Subdir '{subdir}' not found inside git repository '{repo_url}'.")
+            raise SkillSourceError(f"REPO_UNAVAILABLE: Subdir '{subdir}' not found inside '{repo_url}'.")
         _assert_no_symlinks_or_traversal(target)
         return target, commit_sha
 
@@ -597,52 +675,65 @@ class ExternalSkillManager:
         self._record_provenance("SKILL_EXECUTION_AUTHORIZED", skill_id, {"approved_by": approved_by, "reason": reason})
         return lock["skills"][skill_id]
 
-    def execute_skill_check(self, skill_id: str, command: str, timeout_seconds: float = 5.0) -> Dict[str, Any]:
-        """Executes a skill check inside an isolated temporary directory with sanitized env and hard timeout."""
+    def execute_skill_check(
+        self,
+        skill_id: str,
+        command: str,
+        timeout_seconds: float = 5.0,
+        profile_id: str = "READ_ONLY",
+        human_approval_by: Optional[str] = None,
+        fail_closed: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Executes a skill check inside the real OS-level RuntimeIsolationEngine boundary
+        (bwrap mount/network/PID namespaces + prlimit + clearenv) after enforcing:
+          installed -> enabled -> authorized_to_execute -> integrity SHA-256 -> profile approval.
+        """
         lock = self._load_lockfile()
         if skill_id not in lock["skills"]:
             raise KeyError(f"Skill '{skill_id}' is not installed in product '{self.product_id}'.")
         entry = lock["skills"][skill_id]
-        if not entry.get("enabled", False):
-            raise SkillSecurityError(f"Skill '{skill_id}' is disabled and cannot execute.")
-        if not entry.get("authorized_to_execute", False):
-            raise SkillSecurityError(
-                f"Skill '{skill_id}' is installed but NOT authorized_to_execute. Call authorize_execution() first."
-            )
+
+        auth = validate_runtime_authorization(
+            profile_id=profile_id,
+            installed=True,
+            enabled=bool(entry.get("enabled", False)),
+            authorized_to_execute=bool(entry.get("authorized_to_execute", False)),
+            human_approval_by=human_approval_by,
+        )
+        if not auth["authorized"]:
+            raise SkillSecurityError("; ".join(auth["violations"]))
+
         ver = self.verify_installed(skill_id)
         if not ver["all_valid"]:
             raise SkillSecurityError(f"Execution blocked for '{skill_id}': integrity check failed.")
 
-        safety = self.guard.verify_command_safety(command)
-        if not safety["allowed"]:
-            raise SkillSecurityError(f"Blocked destructive command: {safety['reason']}")
-        sec = self.security_auditor.scan_content(command)
-        if not sec["is_clean"]:
-            raise SkillSecurityError(f"Security auditor blocked command ({sec['verdict']}).")
+        iso_engine = RuntimeIsolationEngine(audit_log_path=self.sf_dir / "runtime-isolation-audit.jsonl")
+        iso_res = iso_engine.execute_isolated(
+            command=command,
+            workspace_root=self.product_root,
+            profile_id=profile_id,
+            timeout_seconds=timeout_seconds,
+            fail_closed=fail_closed,
+            human_approval_by=human_approval_by,
+        )
+        if not iso_res.allowed:
+            raise SkillSecurityError(iso_res.refusal_reason or "RuntimeIsolationEngine refused execution.")
 
-        argv = shlex.split(command)
-        safe_env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
-        with tempfile.TemporaryDirectory(prefix=f"sf_exec_{skill_id}_") as run_dir:
-            try:
-                proc = subprocess.run(
-                    argv,
-                    cwd=run_dir,
-                    env=safe_env,
-                    capture_output=True,
-                    text=True,
-                    timeout=timeout_seconds,
-                    shell=False,
-                )
-                result = {
-                    "skill_id": skill_id,
-                    "executed": True,
-                    "passed": proc.returncode == 0,
-                    "returncode": proc.returncode,
-                    "stdout": proc.stdout.strip()[:400],
-                    "stderr": proc.stderr.strip()[:400],
-                }
-            except subprocess.TimeoutExpired:
-                result = {"skill_id": skill_id, "executed": True, "passed": False, "timed_out": True}
+        result = {
+            "skill_id": skill_id,
+            "executed": iso_res.executed,
+            "passed": iso_res.passed,
+            "returncode": iso_res.returncode,
+            "stdout": iso_res.stdout[:400],
+            "stderr": iso_res.stderr[:400],
+            "timed_out": iso_res.timed_out,
+            "backend_used": iso_res.backend_used,
+            "profile_id": iso_res.profile_id,
+            "network_isolated": iso_res.network_isolated,
+            "filesystem_isolated": iso_res.filesystem_isolated,
+            "enforced_controls": iso_res.enforced_controls,
+        }
         self._record_provenance("SKILL_CHECK_EXECUTED", skill_id, result)
         return result
 
