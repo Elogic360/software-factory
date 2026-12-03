@@ -300,17 +300,32 @@ def test_workflow_d_failure_recovery_and_bounded_exhaustion(tmp_path: Path):
 
 
 def test_all_24_tos_directories_blocked_even_with_owner_approval(tmp_path: Path):
-    """Regression: ALL 24 Anthropic ToS directories remain strictly BLOCKED with zero bypass."""
+    """Regression: ALL 24 Anthropic ToS dirs (when present) and ToS fixtures remain strictly BLOCKED."""
     assert len(ALL_24_TOS_DIRS) == 24
     prod = tmp_path / "regression_prod"
     prod.mkdir()
     mgr = ExternalSkillManager(product_root=prod, product_id="regression-prod")
     engine = SkillPolicyEngine()
 
+    # Always verify against a synthetic ToS-restricted directory (portable after public pruning)
+    tos_fixture = tmp_path / "tos_fixture"
+    tos_fixture.mkdir()
+    (tos_fixture / "LICENSE.txt").write_text(
+        "Copyright 2025 Example Corp. Subject to Commercial Terms of Service. Source-available, not open source.\n",
+        encoding="utf-8",
+    )
+    (tos_fixture / "SKILL.md").write_text("---\nname: tos-fixture\n---\n", encoding="utf-8")
+    lic_fx = engine.inspect_directory_license(tos_fixture)
+    assert lic_fx.license_class == "TOS_RESTRICTED"
+    for op in ("DOWNLOAD", "LOCAL_INSTALL", "LOCAL_EXECUTE", "PUBLIC_REDISTRIBUTION", "FACTORY_PACKAGE_INCLUSION"):
+        assert engine.evaluate(lic_fx.license_class, op, license_identifier=lic_fx.license_identifier).outcome == "BLOCKED"
+    with pytest.raises(SkillPolicyBlockedError):
+        mgr.install_skill(source_uri=str(tos_fixture), source_type="local_directory", owner_approval="repo-owner@example.org")
+
     for rel_dir in ALL_24_TOS_DIRS:
         abs_dir = REPO_ROOT / rel_dir
-        assert abs_dir.exists(), f"Expected audited directory to remain intact on disk: {rel_dir}"
-
+        if not abs_dir.exists():
+            continue
         lic = engine.inspect_directory_license(abs_dir)
         assert lic.license_class == "TOS_RESTRICTED", f"Misclassified {rel_dir}: {lic}"
 
@@ -330,16 +345,27 @@ def test_all_24_tos_directories_blocked_even_with_owner_approval(tmp_path: Path)
     assert mgr.list_installed() == []
 
 
-def test_doc_coauthoring_unlicensed_held_and_12_apache2_skills_permitted():
-    """Regression: doc-coauthoring stays UNLICENSED/blocked; all 12 Apache-2.0 Anthropic skills allowed with attribution."""
+def test_doc_coauthoring_unlicensed_held_and_12_apache2_skills_permitted(tmp_path: Path):
+    """Regression: unlicensed skills stay UNLICENSED/blocked; all 12 Apache-2.0 Anthropic skills allowed."""
     engine = SkillPolicyEngine()
 
+    # Always verify unlicensed handling via fixture (portable after public pruning)
+    unlic_fx = tmp_path / "unlicensed_fixture"
+    unlic_fx.mkdir()
+    (unlic_fx / "SKILL.md").write_text("---\nname: unlicensed-fixture\n---\n", encoding="utf-8")
+    lic_fx = engine.inspect_directory_license(unlic_fx)
+    assert lic_fx.license_class == "UNLICENSED"
+    assert engine.evaluate(lic_fx.license_class, "LOCAL_INSTALL", license_identifier=lic_fx.license_identifier).outcome in (
+        "BLOCKED",
+        "REQUIRES_LEGAL_REVIEW",
+    )
+
     doc_co = REPO_ROOT / "integrations" / "anthropic-skills" / "skills" / "doc-coauthoring"
-    assert doc_co.exists()
-    lic_doc = engine.inspect_directory_license(doc_co)
-    assert lic_doc.license_class == "UNLICENSED"
-    dec_doc = engine.evaluate(lic_doc.license_class, "LOCAL_INSTALL", license_identifier=lic_doc.license_identifier)
-    assert dec_doc.outcome in ("BLOCKED", "REQUIRES_LEGAL_REVIEW")
+    if doc_co.exists():
+        lic_doc = engine.inspect_directory_license(doc_co)
+        assert lic_doc.license_class == "UNLICENSED"
+        dec_doc = engine.evaluate(lic_doc.license_class, "LOCAL_INSTALL", license_identifier=lic_doc.license_identifier)
+        assert dec_doc.outcome in ("BLOCKED", "REQUIRES_LEGAL_REVIEW")
 
     assert len(ALL_12_APACHE_ANTHROPIC_SKILLS) == 12
     for rel_dir in ALL_12_APACHE_ANTHROPIC_SKILLS:

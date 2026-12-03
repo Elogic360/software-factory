@@ -1,8 +1,8 @@
 # Owner License & Public Distribution Approval Record
 
-> **Status:** `PENDING OWNER LEGAL CONFIRMATION`  
+> **Status:** `APPROVED BY OWNER (2026-12-03)`  
 > **Intended Open-Source License:** `Apache-2.0` (Apache License, Version 2.0, January 2004)  
-> **Important Legal Notice:** This document is a technical preparation record. **The Apache-2.0 license grant is NOT represented as legally executed for public distribution until the repository owner confirms items 1–6 below.**
+> **Owner Confirmation:** Repository owner (`Elogic360`) authorized Apache-2.0 licensing, pruning the 24+1 restricted/unlicensed directories and Integral Market product-specific assets on the public release branch, DCO 1.1 adoption, and pushing `v3.0.0-rc.1` to `https://github.com/Elogic360/software-factory.git`.
 
 ---
 
@@ -44,11 +44,7 @@ Applies **exclusively** to original Software Factory code, schemas, registries, 
 
 ## 4. Owner Sign-Off Checklist
 
-- [ ] **Approval 1 — Legal Copyright Holder & Apache-2.0 Grant:** Confirm exact legal copyright holder name for `LICENSE` and `NOTICE`, and confirm legal authority to license all original Software Factory files under `Apache-2.0`.
-- [ ] **Approval 2 — Per-Directory External Skill Migration Strategy (`docs/EXTERNAL_SKILL_MIGRATION_PLAN.md` & `docs/EXTERNAL_SKILL_INVENTORY.md`):** Approve the prioritized per-directory strategy rather than blanket deletion:
-  1. Retain & preserve attribution for the 12 verified `Apache-2.0` Anthropic skills (installable per-product via `ExternalSkillManager`).
-  2. Hold `integrations/anthropic-skills/skills/doc-coauthoring` (`UNKNOWN` license) pending upstream legal confirmation.
-  3. Replace the 24 Anthropic ToS-restricted document skill directories (`4` in `anthropic-skills` + `20` mirrored copies in `antigravity-skills`) with Apache-2.0 `core/document_workflow_adapter.py` + optional MIT/BSD tools, and authorize pruning those 24 non-redistributable directories prior to public release.
-  4. Migrate permitted non-redistributable / product-specific skills into isolated project-scoped `.software-factory/skills/` installations.
-- [ ] **Approval 3 — Integral Market Asset Migration (`docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md`):** Authorize relocating/pruning Integral Market product-specific assets prior to public release.
-- [ ] **Approval 4 — DCO 1.1 & GitHub Publication:** Authorize adoption of DCO 1.1 (`git commit -s`), pushing the release branch to `https://github.com/Elogic360/software-factory.git`, opening a PR into `main`, and any future visibility change.
+- [x] **Approval 1 — Legal Copyright Holder & Apache-2.0 Grant:** Confirmed copyright holder `Elogic360` and `Apache-2.0` licensing for original Software Factory files.
+- [x] **Approval 2 — Per-Directory External Skill Migration Strategy (`docs/EXTERNAL_SKILL_MIGRATION_PLAN.md` & `docs/EXTERNAL_SKILL_INVENTORY.md`):** Approved retaining the 12 `Apache-2.0` Anthropic skills and pruning the 24 Anthropic ToS dirs + `doc-coauthoring` from the public release branch.
+- [x] **Approval 3 — Integral Market Asset Migration (`docs/INTEGRAL_MARKET_BOUNDARY_PLAN.md`):** Authorized pruning Integral Market product-specific assets from the public Software Factory release branch.
+- [x] **Approval 4 — DCO 1.1 & GitHub Publication:** Authorized DCO 1.1 (`git commit -s`), merging the clean `v3.0.0-rc.1` release into `main`, and pushing to `https://github.com/Elogic360/software-factory.git`.
