@@ -1179,13 +1179,35 @@ def main():
         return cmd_capabilities(a)
     p_caps.set_defaults(func=_handle_caps)
 
-    # skills
-    p_sk = subparsers.add_parser("skills", help="Skill management")
-    p_sk.add_argument("action", choices=["list", "search", "install", "verify"])
-    p_sk.add_argument("query_or_id", nargs="?", default="", help="Query or ID")
+    # skills (backward-compatible legacy mode + project-scoped External Skill Manager)
+    p_sk = subparsers.add_parser("skills", help="Skill management (legacy catalog & project-scoped external skills)")
+    p_sk.add_argument(
+        "action",
+        choices=[
+            "list", "search", "inspect", "add", "install", "update",
+            "rollback", "remove", "verify", "audit", "enable", "disable", "authorize",
+        ],
+    )
+    p_sk.add_argument("query_or_id", nargs="?", default="", help="Query, skill ID, or source URI")
+    p_sk.add_argument("--product-root", help="Target product root for isolated .software-factory/skills/ operations")
+    p_sk.add_argument("--product-id", help="Optional product identifier")
+    p_sk.add_argument("--source-type", default="registry_index", choices=["registry_index", "local_directory", "git_repository"])
+    p_sk.add_argument("--skill-id", help="Optional override skill ID on install")
+    p_sk.add_argument("--revision", help="Immutable revision or commit SHA to pin")
+    p_sk.add_argument("--owner-approval", help="Explicit owner approval identity for conditional approvals")
+    p_sk.add_argument("--approved-by", help="Human authorizer identity for authorize action")
+    p_sk.add_argument("--reason", default="", help="Authorization rationale")
+    p_sk.add_argument("--check-source", action="store_true", help="Also verify upstream source availability/drift")
+
     def _handle_skills(a):
-        if a.action == "search": a.query = a.query_or_id
-        elif a.action in ["install", "verify"]: a.id = a.query_or_id
+        external_only_actions = {"inspect", "add", "update", "rollback", "remove", "audit", "enable", "disable", "authorize"}
+        if a.product_root or a.action in external_only_actions:
+            from core.universal_cli import handle_external_skills_cli
+            return handle_external_skills_cli(a)
+        if a.action == "search":
+            a.query = a.query_or_id
+        elif a.action in ["install", "verify"]:
+            a.id = a.query_or_id
         return cmd_skills(a)
     p_sk.set_defaults(func=_handle_skills)
 

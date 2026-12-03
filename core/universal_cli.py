@@ -23,6 +23,12 @@ from core.context_pipeline import ContextAssemblyPipeline
 from core.contribution_provenance import ContributionProvenanceEngine
 from core.execution_harness import ExecutionHarness
 from core.extension_framework import ExtensionManager
+from core.external_skill_manager import (
+    ExternalSkillManager,
+    SkillPolicyBlockedError,
+    SkillSecurityError,
+    SkillSourceError,
+)
 from core.intelligence_engine import ModelRoutingEngine, TaskClassifier
 from core.knowledge_graph import KnowledgeGraph
 from core.maturity_assessor import MaturityAssessor
@@ -224,4 +230,74 @@ def cmd_extensions(args) -> int:
         print(json.dumps(found, indent=2))
         return 0 if all(item["valid"] for item in found) else 1
     print(json.dumps(mgr.list_registered(), indent=2))
+    return 0
+
+
+def handle_external_skills_cli(args) -> int:
+    """Handles project-scoped External Skill Manager CLI operations."""
+    product_root = Path(args.product_root or ".").resolve()
+    mgr = ExternalSkillManager(product_root=product_root, product_id=args.product_id)
+    action = args.action
+    target = args.query_or_id or ""
+
+    try:
+        if action == "search":
+            print(json.dumps(mgr.search(target), indent=2))
+            return 0
+        if action == "inspect":
+            if not target:
+                print(json.dumps({"error": "Source URI or registry skill_id is required for inspect"}, indent=2))
+                return 1
+            res = mgr.inspect_skill(target, source_type=args.source_type, pinned_revision=args.revision)
+            print(json.dumps(res, indent=2))
+            return 0
+        if action in ("add", "install"):
+            if not target:
+                print(json.dumps({"error": "Source URI or registry skill_id is required for add/install"}, indent=2))
+                return 1
+            res = mgr.install_skill(
+                source_uri=target,
+                source_type=args.source_type,
+                skill_id=args.skill_id,
+                pinned_revision=args.revision,
+                owner_approval=args.owner_approval,
+            )
+            print(json.dumps(res, indent=2))
+            return 0
+        if action == "list":
+            print(json.dumps(mgr.list_installed(), indent=2))
+            return 0
+        if action == "update":
+            res = mgr.update_skill(target, new_revision=args.revision, owner_approval=args.owner_approval)
+            print(json.dumps(res, indent=2))
+            return 0
+        if action == "rollback":
+            res = mgr.rollback_skill(target)
+            print(json.dumps(res, indent=2))
+            return 0
+        if action == "remove":
+            res = mgr.remove_skill(target)
+            print(json.dumps(res, indent=2))
+            return 0
+        if action == "verify":
+            res = mgr.verify_installed(skill_id=target or None, check_source=args.check_source)
+            print(json.dumps(res, indent=2))
+            return 0 if res["all_valid"] else 1
+        if action == "audit":
+            res = mgr.audit_workspace()
+            print(json.dumps(res, indent=2))
+            return 0 if res["integrity_all_valid"] else 1
+        if action == "enable":
+            print(json.dumps(mgr.set_enabled(target, True), indent=2))
+            return 0
+        if action == "disable":
+            print(json.dumps(mgr.set_enabled(target, False), indent=2))
+            return 0
+        if action == "authorize":
+            res = mgr.authorize_execution(target, approved_by=args.approved_by or "", reason=args.reason or "CLI authorization")
+            print(json.dumps(res, indent=2))
+            return 0
+    except (SkillPolicyBlockedError, SkillSecurityError, SkillSourceError, KeyError, ValueError) as exc:
+        print(json.dumps({"error": str(exc), "error_type": type(exc).__name__}, indent=2))
+        return 2
     return 0
