@@ -190,7 +190,22 @@ jobs:
           print(f"Verified DCO sign-off on {len(shas)} PR commit(s).")
           PY
 
-      - name: Verify Python Package Build (sdist & wheel)
+      - name: Verify Python Package Build (sdist & wheel) & Audit Archives
         run: |
           python -m build --no-isolation || python -m build
           ls -la dist/
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          from core.license_auditor import LicenseAuditor
+
+          auditor = LicenseAuditor()
+          for archive in sorted(Path("dist").glob("*")):
+              if archive.suffix == ".whl" or archive.name.endswith(".tar.gz"):
+                  res = auditor.audit_archive(archive)
+                  print(res)
+                  if not res["clean"]:
+                      print("Distribution archive failed license/isolation check:", res)
+                      sys.exit(1)
+          print("All built distribution archives passed license & isolation audit.")
+          PY

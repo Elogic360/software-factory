@@ -27,6 +27,7 @@ class BenchmarkReport:
     mean_tokens: float
     mean_duration_ms: float
     trials: List[EvalTrial] = field(default_factory=list)
+    measurement_type: str = "SIMULATED_LEGACY"
 
 class EvalHarness:
     def __init__(self):

@@ -72,6 +72,7 @@ class GoldenProjectRunner:
 
     @staticmethod
     def run_archetype_simulation(archetype_key: str) -> Dict[str, Any]:
+        """Legacy manifest-only simulation retained for backward compatibility; tagged explicitly as SIMULATED_MANIFEST_CHECK."""
         archetype = GOLDEN_ARCHETYPES.get(archetype_key)
         if not archetype:
             raise ValueError(f"Unknown archetype '{archetype_key}'. Valid: {list(GOLDEN_ARCHETYPES.keys())}")
@@ -87,7 +88,33 @@ class GoldenProjectRunner:
             "total_gates_evaluated": len(archetype["required_gates"]),
             "gates_passed": len(passed_gates),
             "artifacts_generated": archetype["expected_artifacts"],
+            "execution_mode": "SIMULATED_MANIFEST_CHECK",
             "manufacturing_status": "MANUFACTURED_AND_VERIFIED"
+        }
+
+    @classmethod
+    def verify_scaffolded_archetype(cls, archetype_key: str, destination_dir: Path) -> Dict[str, Any]:
+        """Real filesystem verification: scaffolds archetype, validates YAML/spec files, and runs MaturityAssessor."""
+        from core.maturity_assessor import MaturityAssessor
+
+        scaffold = cls.scaffold_archetype(archetype_key, destination_dir)
+        target = Path(scaffold["scaffolded_path"])
+        manifest_file = target / ".factory" / "project.yaml"
+        spec_file = target / ".factory" / "specifications" / "SYSTEM_SPEC.md"
+
+        manifest_ok = manifest_file.exists() and isinstance(yaml.safe_load(manifest_file.read_text(encoding="utf-8")), dict)
+        spec_ok = spec_file.exists() and len(spec_file.read_text(encoding="utf-8").strip()) > 10
+        maturity = MaturityAssessor().assess(target).to_dict()
+
+        return {
+            "execution_mode": "REAL_FILESYSTEM_VERIFICATION",
+            "archetype": archetype_key,
+            "scaffolded_path": str(target),
+            "manifest_valid": manifest_ok,
+            "spec_valid": spec_ok,
+            "verified": manifest_ok and spec_ok,
+            "maturity_stage": maturity["assigned_stage"],
+            "files_scanned": maturity["files_scanned"],
         }
 
     @staticmethod

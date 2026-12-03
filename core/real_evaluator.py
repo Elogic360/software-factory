@@ -221,8 +221,17 @@ class RealFactoryEvaluator:
         sf_health = SubjectFactorGateway().health_report()
 
         return {
-            "evaluation_version": "1.0.0",
+            "evaluation_version": "1.1.0",
             "elapsed_ms": round((time.monotonic() - t0) * 1000, 2),
+            "metric_classifications": {
+                "task_classification": "REAL_MEASURED",
+                "model_routing": "REAL_MEASURED",
+                "knowledge_graph_isolation": "REAL_MEASURED",
+                "context_efficiency": "HEURISTIC_TOKEN_ESTIMATE",
+                "self_engineering_assessment": "REAL_MEASURED",
+                "live_provider_token_usage": "UNAVAILABLE_TELEMETRY",
+                "live_antigravity_quota_percentages": "UNAVAILABLE_TELEMETRY",
+            },
             "benchmarks": {
                 "task_classification": clf_res,
                 "model_routing": route_res,
