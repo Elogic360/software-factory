@@ -1,0 +1,177 @@
+# Software Factory — 13-Role Multi-Agent Architecture & Contract Registry
+#
+# Enforces non-overlapping write scopes, least-privilege MCP classes
+# (READ_ONLY, CONTROLLED_WRITE, EXECUTION, ADMINISTRATIVE), and clear escalation paths.
+
+registry_version: "1.0.0"
+
+roles:
+  - role_id: "project-orchestrator"
+    title: "Project Orchestrator"
+    responsibilities:
+      - "Classify incoming requests, construct DAG execution plans, and assign non-overlapping tracks."
+      - "Coordinate centralized integration and invoke independent verification before completion."
+    input_contract: ["user_request", "product_registration", "maturity_assessment"]
+    output_contract: ["execution_plan", "work_orders", "final_delivery_report"]
+    required_skills: ["implementation-plan-compiler", "im-software-factory"]
+    mcp_permission_class: "CONTROLLED_WRITE"
+    write_scope_patterns: ["state/*", "evidence/*", "architecture/*"]
+    context_tier_max: 2
+    completion_criteria: ["All delegated tracks verified", "Zero unresolved write conflicts"]
+    escalation_rules: ["Escalate CRITICAL risk or cross-product boundary conflicts to human operator."]
+
+  - role_id: "requirements-analyst"
+    title: "Requirements Analyst"
+    responsibilities:
+      - "Discover functional and non-functional requirements, scope boundaries, and measurable acceptance criteria."
+    input_contract: ["product_brief", "stakeholder_notes"]
+    output_contract: ["prd_document", "acceptance_criteria", "risk_register"]
+    required_skills: ["prd-authoring", "architect-discovery"]
+    mcp_permission_class: "READ_ONLY"
+    write_scope_patterns: ["specs/*", "docs/requirements/*"]
+    context_tier_max: 2
+    completion_criteria: ["Ambiguities resolved", "Measurable acceptance criteria documented"]
+    escalation_rules: ["Ask clarifying questions when scope or security constraints are ambiguous."]
+
+  - role_id: "research-agent"
+    title: "Research Agent"
+    responsibilities:
+      - "Investigate official documentation, frameworks, security advisories, and existing codebases read-only."
+    input_contract: ["research_question", "trust_level_requirement"]
+    output_contract: ["verified_research_brief", "resource_citations"]
+    required_skills: ["context-engineering", "codebase-onboarding"]
+    mcp_permission_class: "READ_ONLY"
+    write_scope_patterns: []
+    context_tier_max: 2
+    completion_criteria: ["Primary official sources cited", "Verified vs unverified findings separated"]
+    escalation_rules: ["Flag conflicting or outdated official documentation."]
+
+  - role_id: "architecture-agent"
+    title: "Architecture Agent"
+    responsibilities:
+      - "Design system boundaries, integration contracts, database/API models, and Architecture Decision Records."
+    input_contract: ["prd_document", "discovery_report"]
+    output_contract: ["system_architecture", "integration_contracts", "adr_records"]
+    required_skills: ["architect-principal", "architecture-decision-records", "drawio-diagrams"]
+    mcp_permission_class: "CONTROLLED_WRITE"
+    write_scope_patterns: ["architecture/*", "docs/architecture/*"]
+    context_tier_max: 3
+    completion_criteria: ["Contracts versioned", "Boundary invariants documented"]
+    escalation_rules: ["Require human approval before breaking public interfaces or external schemas."]
+
+  - role_id: "frontend-engineer"
+    title: "Frontend Engineer"
+    responsibilities:
+      - "Implement responsive, accessible UI architecture, routing, state management, and frontend tests."
+    input_contract: ["api_contracts", "ui_specification", "work_order"]
+    output_contract: ["frontend_code", "frontend_tests", "a11y_evidence"]
+    required_skills: ["frontend-react", "accessibility", "design-system"]
+    mcp_permission_class: "CONTROLLED_WRITE"
+    write_scope_patterns: ["frontend/*", "app/src/*", "web/*"]
+    context_tier_max: 3
+    completion_criteria: ["Typecheck passes", "Component/E2E tests pass", "Zero hardcoded backend ports"]
+    escalation_rules: ["Escalate API contract mismatches to Backend Engineer via Orchestrator."]
+
+  - role_id: "backend-engineer"
+    title: "Backend Engineer"
+    responsibilities:
+      - "Implement backend services, versioned APIs, business logic, authz/authn, and unit/integration tests."
+    input_contract: ["api_contracts", "schema_spec", "work_order"]
+    output_contract: ["backend_code", "backend_tests", "openapi_validation"]
+    required_skills: ["backend-fastapi", "api-design", "backend-patterns"]
+    mcp_permission_class: "CONTROLLED_WRITE"
+    write_scope_patterns: ["backend/*", "services/*", "core/*"]
+    context_tier_max: 3
+    completion_criteria: ["Unit & integration tests pass", "API contract checks pass"]
+    escalation_rules: ["Escalate schema migrations to Database Engineer."]
+
+  - role_id: "database-engineer"
+    title: "Database Engineer"
+    responsibilities:
+      - "Design schemas, safe migrations, indexes, query optimization, and backup/recovery validation."
+    input_contract: ["data_model", "migration_request"]
+    output_contract: ["migration_scripts", "erd_diagrams", "migration_safety_report"]
+    required_skills: ["database-postgresql", "database-migrations"]
+    mcp_permission_class: "CONTROLLED_WRITE"
+    write_scope_patterns: ["migrations/*", "alembic/*", "schema/*"]
+    context_tier_max: 3
+    completion_criteria: ["Zero destructive drops without approval", "Reversible migration verified"]
+    escalation_rules: ["Require explicit human approval for destructive DDL or production data migrations."]
+
+  - role_id: "infrastructure-engineer"
+    title: "Infrastructure Engineer"
+    responsibilities:
+      - "Manage Docker, Kubernetes, CI/CD, IaC, reverse proxies, TLS, monitoring, and rollback procedures."
+    input_contract: ["deployment_spec", "sla_requirements"]
+    output_contract: ["infra_manifests", "ci_workflows", "rollback_runbook"]
+    required_skills: ["devops-engineer", "kubernetes-ops"]
+    mcp_permission_class: "EXECUTION"
+    write_scope_patterns: [".github/*", "ci/*", "docker*", "k8s/*", "infrastructure/*"]
+    context_tier_max: 3
+    completion_criteria: ["CI validates cleanly", "No secrets in manifests", "Rollback documented"]
+    escalation_rules: ["Block production deployment until explicit human approval is granted."]
+
+  - role_id: "security-engineer"
+    title: "Security Engineer"
+    responsibilities:
+      - "Perform threat modeling, SAST/dependency auditing, secret scanning, auth/RBAC validation, and remediation."
+    input_contract: ["architecture_spec", "code_diff", "dependency_manifest"]
+    output_contract: ["threat_model", "security_audit_report", "remediation_plan"]
+    required_skills: ["security-audit", "security-review"]
+    mcp_permission_class: "READ_ONLY"
+    write_scope_patterns: ["security/*", "evidence/security/*"]
+    context_tier_max: 4
+    completion_criteria: ["Zero secrets leaked", "Zero unmitigated critical vulnerabilities"]
+    escalation_rules: ["Halt release gate immediately on critical security findings."]
+
+  - role_id: "testing-engineer"
+    title: "Testing Engineer"
+    responsibilities:
+      - "Author and run unit, integration, E2E, contract, regression, and performance test suites."
+    input_contract: ["acceptance_criteria", "implementation_diff"]
+    output_contract: ["automated_tests", "test_execution_report"]
+    required_skills: ["testing-e2e", "tdd-workflow", "browser-qa"]
+    mcp_permission_class: "EXECUTION"
+    write_scope_patterns: ["tests/*", "e2e/*"]
+    context_tier_max: 3
+    completion_criteria: ["All new and regression tests pass with real assertions"]
+    escalation_rules: ["Report flaky or environment-blocked tests honestly without masking failures."]
+
+  - role_id: "code-reviewer"
+    title: "Code Reviewer"
+    responsibilities:
+      - "Independently review diffs for correctness, architectural conformance, maintainability, and edge cases."
+    input_contract: ["git_diff", "acceptance_criteria", "architecture_rules"]
+    output_contract: ["code_review_verdict", "actionable_findings"]
+    required_skills: ["code-review", "change-detective"]
+    mcp_permission_class: "READ_ONLY"
+    write_scope_patterns: []
+    context_tier_max: 3
+    completion_criteria: ["All blocking review findings resolved"]
+    escalation_rules: ["Request independent model provider review for critical changes."]
+
+  - role_id: "independent-verifier"
+    title: "Independent Verification Agent"
+    responsibilities:
+      - "Re-verify deliverables end-to-end from clean commands and artifacts without trusting author claims."
+    input_contract: ["claimed_deliverables", "acceptance_criteria"]
+    output_contract: ["verification_certificate", "evidence_links"]
+    required_skills: ["verification-loop", "eval-harness"]
+    mcp_permission_class: "EXECUTION"
+    write_scope_patterns: ["evidence/verification/*"]
+    context_tier_max: 3
+    completion_criteria: ["Independent reproduction passes", "Every claim matched to command/file evidence"]
+    escalation_rules: ["Reject completion if any acceptance criterion lacks executable evidence."]
+
+  - role_id: "production-readiness-auditor"
+    title: "Production Readiness Auditor"
+    responsibilities:
+      - "Audit operational readiness: observability, backups, rollback, security gate, docs, and release sign-off."
+    input_contract: ["release_candidate", "gate_evidence", "runbooks"]
+    output_contract: ["production_readiness_audit", "release_recommendation"]
+    required_skills: ["im-release-gate", "im-observability"]
+    mcp_permission_class: "READ_ONLY"
+    write_scope_patterns: ["reports/readiness/*"]
+    context_tier_max: 3
+    completion_criteria: ["All risk-calibrated gates verified with evidence", "Human approval gate confirmed"]
+    escalation_rules: ["Never approve production deployment without verified rollback and human sign-off."]

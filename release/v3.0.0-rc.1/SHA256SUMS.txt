@@ -1,0 +1,2 @@
+80685e7b9d46010ddbe017002d9d16c7134739e80ed0fc2363d9ff602c16020d  software_factory-3.0.0rc1-py3-none-any.whl
+352936479a1c42872f03532325ed4665d69585f3b4b3f70ccfde8cd3741dedaf  software_factory-3.0.0rc1.tar.gz

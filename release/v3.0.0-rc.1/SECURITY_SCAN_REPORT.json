@@ -1,0 +1,7 @@
+{
+  "release_candidate": "3.0.0-rc.1",
+  "files_scanned": 107,
+  "secret_findings_count": 0,
+  "secret_findings": [],
+  "status": "CLEAN"
+}

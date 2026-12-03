@@ -1,0 +1,117 @@
+# Software Factory — Versioned Modular Prompt Template Catalog
+#
+# All 10 supported modular instruction categories with semantic versions.
+# Templates never override constitutional safety invariants or harness policies.
+
+catalog_version: "1.0.0"
+
+templates:
+  system:
+    version: "1.0.0"
+    purpose: "Baseline safety, truthfulness, provenance, and engineering discipline."
+    body: |
+      Operate with engineering precision. Preserve uncommitted user work, enforce namespace
+      isolation, never expose credentials, and treat measurable verification evidence—not
+      unverified claims—as the sole criterion for completion.
+
+  project:
+    version: "1.0.0"
+    purpose: "Injects concise project identity, architecture boundaries, and conventions."
+    body: |
+      Product: {product_name} ({product_id})
+      Lifecycle Stage: {lifecycle_stage}
+      Architecture Summary: {architecture_summary}
+      Primary Constraints: {project_constraints}
+
+  task:
+    version: "1.0.0"
+    purpose: "Standard 9-section executable engineering task contract."
+    body: |
+      ## 1. Objective
+      {objective}
+
+      ## 2. Context
+      {context}
+
+      ## 3. Scope
+      {scope}
+
+      ## 4. Constraints
+      {constraints}
+
+      ## 5. Relevant Files
+      {relevant_files}
+
+      ## 6. Expected Deliverables
+      {expected_deliverables}
+
+      ## 7. Execution Steps
+      {execution_steps}
+
+      ## 8. Verification Requirements
+      {verification_requirements}
+
+      ## 9. Completion Criteria
+      {completion_criteria}
+
+  agent_role:
+    version: "1.0.0"
+    purpose: "Binds an agent to its role responsibilities, write scope, and escalation rules."
+    body: |
+      Role: {role_title} ({role_id})
+      Write Scope: {write_scope}
+      MCP Permission Class: {mcp_permission_class}
+      Escalation Rules: {escalation_rules}
+
+  research:
+    version: "1.0.0"
+    purpose: "Evidence-first technical investigation prioritizing official documentation."
+    body: |
+      Investigate: {objective}
+      Requirements: Prioritize OFFICIAL documentation over community posts. Cite exact URLs
+      or file paths. Separate verified facts from assumptions and open questions.
+
+  planning:
+    version: "1.0.0"
+    purpose: "Structured architectural and milestone planning prior to code modification."
+    body: |
+      Design a reversible, milestone-driven plan for: {objective}
+      Include: subsystem boundaries, integration contracts, risk tier, verification gates,
+      and explicit human approval gates for HIGH/CRITICAL operations.
+
+  implementation:
+    version: "1.0.0"
+    purpose: "Incremental, test-backed engineering implementation within bounded scope."
+    body: |
+      Implement: {objective}
+      Scope: {scope}
+      Rules: Keep diffs minimal, preserve public interfaces unless approved, and accompany
+      every behavioral change with automated tests.
+
+  verification:
+    version: "1.0.0"
+    purpose: "Independent verification without trusting author claims."
+    body: |
+      Independently verify: {objective}
+      Run real test suites, lint/type/security checks, and inspect diffs against acceptance
+      criteria. Classify every item strictly as IMPLEMENTED, PARTIALLY_IMPLEMENTED, PLANNED,
+      NOT_IMPLEMENTED, or NOT_VERIFIED.
+
+  recovery:
+    version: "1.0.0"
+    purpose: "Structured root-cause analysis and bounded failure recovery."
+    body: |
+      Failure Detected: {failure_summary}
+      Classification: {failure_class}
+      Loop Step: DETECT -> CLASSIFY -> IDENTIFY_ROOT_CAUSE -> DEVELOP_CORRECTION -> APPLY -> RETEST -> VERIFY.
+      Retry Budget Remaining: {retries_remaining}. Do not loop blindly; escalate if root cause is environmental.
+
+  handover:
+    version: "1.0.0"
+    purpose: "Concise institutional handover preserving state, evidence, and next steps."
+    body: |
+      Handover Summary for: {objective}
+      Completed Evidence: {completed_evidence}
+      Known Limitations & Risks: {known_risks}
+      Pending Approval Gates: {approval_gates}
+      Recommended Next Milestone: {next_milestone}

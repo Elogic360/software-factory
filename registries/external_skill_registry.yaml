@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+# Software Factory — External Skill Registry Index (Example Legally Distributable Catalog)
+#
+# Lists external skills with honest publisher, source, license_class, and alternative pointers.
+# Never fabricates licenses or claims restricted skills are open source.
+
+registry_version: "1.0.0"
+
+skills:
+  - skill_id: "anthropic-mcp-builder"
+    name: "MCP Builder (Anthropic Official)"
+    description: "Official Anthropic Apache-2.0 guide for building high-quality Model Context Protocol (MCP) servers."
+    publisher: "Anthropic, PBC"
+    publisher_type: "official"
+    source_type: "local_directory"
+    source_uri: "integrations/anthropic-skills/skills/mcp-builder"
+    official_upstream_url: "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
+    version: "1.0.0"
+    license_class: "OPEN_SOURCE"
+    license_identifier: "Apache-2.0"
+    license_evidence: "integrations/anthropic-skills/skills/mcp-builder/LICENSE.txt"
+    terms_of_service_url: ""
+    required_attribution: "Copyright Anthropic, PBC — Apache License 2.0"
+    dependencies: []
+    supported_production_lines: ["backend-engineering", "ai-ml-engineering"]
+    required_permissions:
+      filesystem_scope: "read_only_product"
+      network_access: false
+      env_access: false
+      cross_product_access: false
+
+  - skill_id: "anthropic-webapp-testing"
+    name: "Webapp Testing (Anthropic Official)"
+    description: "Official Anthropic Apache-2.0 workflow for testing local web applications using Playwright."
+    publisher: "Anthropic, PBC"
+    publisher_type: "official"
+    source_type: "local_directory"
+    source_uri: "integrations/anthropic-skills/skills/webapp-testing"
+    official_upstream_url: "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+    version: "1.0.0"
+    license_class: "OPEN_SOURCE"
+    license_identifier: "Apache-2.0"
+    license_evidence: "integrations/anthropic-skills/skills/webapp-testing/LICENSE.txt"
+    terms_of_service_url: ""
+    required_attribution: "Copyright Anthropic, PBC — Apache License 2.0"
+    dependencies: []
+    supported_production_lines: ["testing-qa", "frontend-engineering"]
+    required_permissions:
+      filesystem_scope: "read_only_product"
+      network_access: false
+      env_access: false
+      cross_product_access: false
+
+  - skill_id: "anthropic-docx-tos"
+    name: "Anthropic DOCX Skill (ToS Restricted — Non-Redistributable)"
+    description: "Anthropic proprietary document skill governed by Anthropic Consumer/Commercial Terms of Service. Cannot be extracted or installed outside Anthropic Services."
+    publisher: "Anthropic, PBC"
+    publisher_type: "official"
+    source_type: "local_directory"
+    source_uri: "integrations/anthropic-skills/skills/docx"
+    official_upstream_url: "https://github.com/anthropics/skills/tree/main/skills/docx"
+    version: "1.0.0"
+    license_class: "TOS_RESTRICTED"
+    license_identifier: "Proprietary-Anthropic-ToS"
+    license_evidence: "integrations/anthropic-skills/skills/docx/LICENSE.txt"
+    terms_of_service_url: "https://www.anthropic.com/legal/commercial-terms"
+    required_attribution: "© 2025 Anthropic, PBC. All rights reserved."
+    recommended_alternative: "core/document_workflow_adapter.py + python-docx (MIT)"
+    dependencies: []
+    supported_production_lines: ["product-discovery"]
+    required_permissions:
+      filesystem_scope: "read_only_product"
+      network_access: false
+      env_access: false
+      cross_product_access: false
+
+  - skill_id: "anthropic-doc-coauthoring"
+    name: "Anthropic Doc Co-Authoring (License Unverified)"
+    description: "Structured collaborative documentation workflow from anthropics/skills; missing individual LICENSE.txt in local folder."
+    publisher: "Anthropic, PBC"
+    publisher_type: "official"
+    source_type: "local_directory"
+    source_uri: "integrations/anthropic-skills/skills/doc-coauthoring"
+    official_upstream_url: "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
+    version: "1.0.0"
+    license_class: "UNKNOWN"
+    license_identifier: "UNKNOWN"
+    license_evidence: "Missing individual LICENSE.txt; requires upstream legal verification."
+    terms_of_service_url: ""
+    required_attribution: "Verify upstream attribution prior to use."
+    recommended_alternative: "Apache-2.0 RFC & Docs QA workflows (examples/extensions/docs-qa-line/)"
+    dependencies: []
+    supported_production_lines: ["product-discovery"]
+    required_permissions:
+      filesystem_scope: "read_only_product"
+      network_access: false
+      env_access: false
+      cross_product_access: false

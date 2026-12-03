@@ -1,0 +1,236 @@
+# Software Factory — Configurable Model Intelligence & Quota-Aware Routing Registry
+#
+# Policy Notes:
+# - This file captures the observed Antigravity development environment inventory as a
+#   configurable starting baseline, NOT a hardcoded permanent list.
+# - Context-window sizes, token prices, and exact quota percentages are intentionally
+#   NOT invented here; update fields only from verified official documentation or telemetry.
+# - Software Factory does NOT claim to control Antigravity's internal quota allocation.
+
+registry_version: "1.0.0"
+last_verified: "2026-12-03"
+environment_observed: "Antigravity CLI 1.5.22 (Fedora Linux)"
+
+quota_groups:
+  gemini_shared:
+    provider: "gemini"
+    window_model: "shared_5h_and_weekly_observed"
+    shared_across_models: true
+    conservation_policy: "Prefer Hydrogen for navigation/routine tasks; reserve Neon/Carbon/Orchestrator for complex architecture and multi-track work."
+    programmatic_quota_api_available: false
+
+  claude_shared:
+    provider: "anthropic"
+    window_model: "shared_5h_and_weekly_observed"
+    shared_across_models: true
+    conservation_policy: "Prefer Sonnet for routine/docs/research; reserve Opus for difficult debugging, security audits, and independent critical review."
+    programmatic_quota_api_available: false
+
+reasoning_effort_policy:
+  LOW:
+    description: "Simple, bounded, and low-risk tasks (informational, navigation, small edits)."
+    avoid_overuse: true
+  MEDIUM:
+    description: "Standard engineering work (implementation, bug fixes, tests, documentation)."
+  HIGH:
+    description: "Complex architectural reasoning, cross-module debugging, security analysis."
+  EXTRA_HIGH:
+    description: "Critical high-risk reasoning where supported by the selected model and explicitly justified."
+
+models:
+  - model_id: "gemini-4-hydrogen"
+    display_name: "Gemini 4 Hydrogen"
+    provider: "gemini"
+    quota_group: "gemini_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["LOW", "MEDIUM", "HIGH"]
+    preferred_task_categories:
+      - "INFORMATIONAL"
+      - "CODE_NAVIGATION"
+      - "DOCUMENTATION"
+      - "ROUTINE_IMPLEMENTATION"
+    planner_suitability: "moderate"
+    executor_suitability: "high"
+    tool_compatibility: ["shell", "files", "mcp", "search"]
+    observed_performance: "fast"
+    observed_quality: "strong_routine"
+    estimated_resource_tier: "economical"
+    last_verified: "2026-12-03"
+
+  - model_id: "gemini-4-neon"
+    display_name: "Gemini 4 Neon"
+    provider: "gemini"
+    quota_group: "gemini_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["LOW", "MEDIUM", "HIGH", "EXTRA_HIGH"]
+    preferred_task_categories:
+      - "RESEARCH"
+      - "ARCHITECTURE"
+      - "COMPLEX_DEBUGGING"
+      - "DATABASE_ENGINEERING"
+      - "SECURITY"
+      - "REFACTORING"
+      - "INFRASTRUCTURE"
+    planner_suitability: "high"
+    executor_suitability: "high"
+    tool_compatibility: ["shell", "files", "mcp", "subagents", "workflows"]
+    observed_performance: "balanced"
+    observed_quality: "high_reasoning"
+    estimated_resource_tier: "standard_high"
+    last_verified: "2026-12-03"
+
+  - model_id: "gemini-4-carbon"
+    display_name: "Gemini 4 Carbon"
+    provider: "gemini"
+    quota_group: "gemini_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["MEDIUM", "HIGH", "EXTRA_HIGH"]
+    preferred_task_categories:
+      - "ARCHITECTURE"
+      - "SECURITY"
+      - "PRODUCTION_RELEASE"
+      - "COMPLEX_DEBUGGING"
+    planner_suitability: "high"
+    executor_suitability: "high"
+    tool_compatibility: ["shell", "files", "mcp", "subagents", "workflows"]
+    observed_performance: "deliberate"
+    observed_quality: "high_architecture"
+    estimated_resource_tier: "premium"
+    last_verified: "2026-12-03"
+
+  - model_id: "orchestrator-neon"
+    display_name: "Orchestrator (Neon)"
+    provider: "gemini"
+    quota_group: "gemini_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["MEDIUM", "HIGH"]
+    preferred_task_categories:
+      - "MULTI_AGENT_EXECUTION"
+      - "REFACTORING"
+      - "INFRASTRUCTURE"
+      - "PRODUCTION_RELEASE"
+    planner_suitability: "very_high"
+    executor_suitability: "delegated"
+    tool_compatibility: ["shell", "files", "mcp", "subagents", "swarm", "workflows"]
+    observed_performance: "orchestrated"
+    observed_quality: "high_coordination"
+    estimated_resource_tier: "orchestrated_balanced"
+    last_verified: "2026-12-03"
+
+  - model_id: "orchestrator-carbon"
+    display_name: "Orchestrator (Carbon)"
+    provider: "gemini"
+    quota_group: "gemini_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["HIGH", "EXTRA_HIGH"]
+    preferred_task_categories:
+      - "MULTI_AGENT_EXECUTION"
+      - "ARCHITECTURE"
+      - "PRODUCTION_RELEASE"
+    planner_suitability: "very_high"
+    executor_suitability: "delegated"
+    tool_compatibility: ["shell", "files", "mcp", "subagents", "swarm", "workflows"]
+    observed_performance: "deliberate_orchestrated"
+    observed_quality: "highest_coordination"
+    estimated_resource_tier: "premium"
+    last_verified: "2026-12-03"
+
+  - model_id: "orchestrator-argon"
+    display_name: "Orchestrator (Argon)"
+    provider: "gemini"
+    quota_group: "gemini_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["LOW", "MEDIUM", "HIGH"]
+    preferred_task_categories:
+      - "MULTI_AGENT_EXECUTION"
+      - "ROUTINE_IMPLEMENTATION"
+    planner_suitability: "high"
+    executor_suitability: "delegated"
+    tool_compatibility: ["shell", "files", "mcp", "subagents", "swarm"]
+    observed_performance: "fast_orchestrated"
+    observed_quality: "balanced_coordination"
+    estimated_resource_tier: "economical_orchestrated"
+    last_verified: "2026-12-03"
+
+  - model_id: "claude-sonnet-5.5"
+    display_name: "Claude Sonnet 5.5"
+    provider: "anthropic"
+    quota_group: "claude_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["LOW", "MEDIUM", "HIGH"]
+    preferred_task_categories:
+      - "ROUTINE_IMPLEMENTATION"
+      - "BUG_FIX"
+      - "DOCUMENTATION"
+      - "RESEARCH"
+      - "REFACTORING"
+    planner_suitability: "high"
+    executor_suitability: "very_high"
+    tool_compatibility: ["shell", "files", "mcp", "subagents"]
+    observed_performance: "fast_balanced"
+    observed_quality: "strong_coding"
+    estimated_resource_tier: "standard"
+    last_verified: "2026-12-03"
+
+  - model_id: "claude-opus-5.5"
+    display_name: "Claude Opus 5.5"
+    provider: "anthropic"
+    quota_group: "claude_shared"
+    availability: "observed_available"
+    supported_reasoning_levels: ["MEDIUM", "HIGH", "EXTRA_HIGH"]
+    preferred_task_categories:
+      - "COMPLEX_DEBUGGING"
+      - "SECURITY"
+      - "ARCHITECTURE"
+      - "PRODUCTION_RELEASE"
+    planner_suitability: "very_high"
+    executor_suitability: "very_high"
+    tool_compatibility: ["shell", "files", "mcp", "subagents"]
+    observed_performance: "deliberate"
+    observed_quality: "highest_critical_review"
+    estimated_resource_tier: "premium"
+    last_verified: "2026-12-03"
+
+task_routing_defaults:
+  INFORMATIONAL:
+    preferred_models: ["gemini-4-hydrogen", "claude-sonnet-5.5"]
+    default_effort: "LOW"
+  CODE_NAVIGATION:
+    preferred_models: ["gemini-4-hydrogen", "claude-sonnet-5.5"]
+    default_effort: "LOW"
+  DOCUMENTATION:
+    preferred_models: ["gemini-4-hydrogen", "claude-sonnet-5.5"]
+    default_effort: "MEDIUM"
+  ROUTINE_IMPLEMENTATION:
+    preferred_models: ["gemini-4-hydrogen", "claude-sonnet-5.5", "gemini-4-neon"]
+    default_effort: "MEDIUM"
+  BUG_FIX:
+    preferred_models: ["claude-sonnet-5.5", "gemini-4-neon", "gemini-4-hydrogen"]
+    default_effort: "MEDIUM"
+  RESEARCH:
+    preferred_models: ["gemini-4-neon", "claude-sonnet-5.5"]
+    default_effort: "MEDIUM"
+  ARCHITECTURE:
+    preferred_models: ["gemini-4-neon", "gemini-4-carbon", "claude-opus-5.5"]
+    default_effort: "HIGH"
+  DATABASE_ENGINEERING:
+    preferred_models: ["gemini-4-neon", "claude-sonnet-5.5", "gemini-4-carbon"]
+    default_effort: "HIGH"
+  SECURITY:
+    preferred_models: ["claude-opus-5.5", "gemini-4-carbon", "gemini-4-neon"]
+    default_effort: "HIGH"
+  COMPLEX_DEBUGGING:
+    preferred_models: ["claude-opus-5.5", "gemini-4-neon", "gemini-4-carbon"]
+    default_effort: "HIGH"
+  REFACTORING:
+    preferred_models: ["orchestrator-neon", "gemini-4-neon", "claude-sonnet-5.5"]
+    default_effort: "MEDIUM"
+  INFRASTRUCTURE:
+    preferred_models: ["gemini-4-neon", "orchestrator-neon", "claude-sonnet-5.5"]
+    default_effort: "HIGH"
+  MULTI_AGENT_EXECUTION:
+    preferred_models: ["orchestrator-neon", "orchestrator-carbon", "orchestrator-argon"]
+    default_effort: "HIGH"
+  PRODUCTION_RELEASE:
+    preferred_models: ["claude-opus-5.5", "orchestrator-carbon", "gemini-4-carbon"]
+    default_effort: "HIGH"

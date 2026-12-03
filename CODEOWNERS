@@ -1,0 +1,34 @@
+# Software Factory CODEOWNERS
+#
+# Uses verified repository owner @Elogic360 as initial Core Maintainer.
+# As subsystem maintainers advance via GOVERNANCE.md, add their verified
+# GitHub handles to the corresponding subsystem lines below.
+
+# Default fallback owner
+* @Elogic360
+
+# Core Engine, Harness, Knowledge Graph & Provenance (Core Maintainers)
+/factory.py @Elogic360
+/core/ @Elogic360
+/schemas/ @Elogic360
+/provenance/ @Elogic360
+
+# Governance, Licensing & Security (Governance Council / Core Maintainers)
+/LICENSE @Elogic360
+/NOTICE @Elogic360
+/THIRD_PARTY_LICENSES.md @Elogic360
+/GOVERNANCE.md @Elogic360
+/MAINTAINERS.md @Elogic360
+/SECURITY.md @Elogic360
+/CODEOWNERS @Elogic360
+/.github/ @Elogic360
+
+# Production Lines, Profiles & Extensions (Production-Line Maintainers)
+/registries/ @Elogic360
+/prompts/ @Elogic360
+/examples/extensions/ @Elogic360
+
+# Integrations, Adapters & MCP Servers (Integration Maintainers)
+/adapters/ @Elogic360
+/mcp/ @Elogic360
+/custom-mcp/ @Elogic360

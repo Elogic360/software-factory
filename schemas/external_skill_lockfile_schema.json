@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Elogic360/software-factory/schemas/external_skill_lockfile_schema.json",
+  "title": "Software Factory Product-Scoped External Skill Lockfile Schema",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "lockfile_schema_version",
+    "product_id",
+    "product_root_name",
+    "generated_at",
+    "skills"
+  ],
+  "properties": {
+    "lockfile_schema_version": { "type": "string", "const": "1.0.0" },
+    "product_id": { "type": "string", "minLength": 1 },
+    "product_root_name": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string" },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "skill_id",
+          "version",
+          "immutable_revision",
+          "source_type",
+          "source_uri",
+          "integrity_sha256",
+          "license_class",
+          "license_identifier",
+          "policy_verdict",
+          "enabled",
+          "authorized_to_execute",
+          "installed_at"
+        ],
+        "properties": {
+          "skill_id": { "type": "string" },
+          "version": { "type": "string" },
+          "immutable_revision": { "type": "string" },
+          "source_type": { "type": "string" },
+          "source_uri": { "type": "string" },
+          "integrity_sha256": { "type": "string" },
+          "license_class": { "type": "string" },
+          "license_identifier": { "type": "string" },
+          "policy_verdict": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "authorized_to_execute": { "type": "boolean" },
+          "installed_at": { "type": "string" },
+          "previous_revisions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

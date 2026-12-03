@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Elogic360/software-factory/schemas/extension_manifest_schema.json",
+  "title": "Software Factory Extension & Production-Line Manifest Schema",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "extension_type",
+    "maintainer",
+    "description",
+    "capabilities",
+    "required_interfaces",
+    "dependencies",
+    "permissions",
+    "security_classification",
+    "compatibility_range",
+    "test_suite",
+    "license",
+    "provenance"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+    "name": { "type": "string", "minLength": 3 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([a-zA-Z0-9.-]+)?$" },
+    "extension_type": {
+      "type": "string",
+      "enum": [
+        "production_line",
+        "product_profile",
+        "agent_role",
+        "skill",
+        "prompt_template",
+        "model_adapter",
+        "tool_adapter",
+        "mcp_server",
+        "evaluation_suite",
+        "workflow_stage",
+        "infrastructure_provider",
+        "artifact_type"
+      ]
+    },
+    "maintainer": { "type": "string", "minLength": 2 },
+    "description": { "type": "string", "minLength": 10 },
+    "capabilities": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "required_interfaces": { "type": "array", "items": { "type": "string" } },
+    "dependencies": { "type": "array", "items": { "type": "string" } },
+    "permissions": {
+      "type": "object",
+      "required": ["filesystem_scope", "network_access", "cross_product_access"],
+      "properties": {
+        "filesystem_scope": { "type": "string", "enum": ["none", "read_only_workspace", "scoped_output_only"] },
+        "network_access": { "type": "boolean" },
+        "cross_product_access": { "type": "boolean" },
+        "allowed_paths": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "security_classification": {
+      "type": "string",
+      "enum": ["READ_ONLY", "CONTROLLED_WRITE", "EXECUTION", "ADMINISTRATIVE"]
+    },
+    "compatibility_range": { "type": "string" },
+    "test_suite": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 2 },
+    "provenance": {
+      "type": "object",
+      "required": ["origin_classification", "author_identity", "ai_assistance_used"],
+      "properties": {
+        "origin_classification": { "type": "string" },
+        "author_identity": { "type": "string" },
+        "ai_assistance_used": { "type": ["boolean", "string"] },
+        "source_repository": { "type": "string" }
+      }
+    },
+    "entrypoint": { "type": "string" }
+  }
+}

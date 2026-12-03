@@ -1,0 +1,1539 @@
+{
+  "manifest_version": "1.0.0",
+  "provenance_schema_version": "1.0.0",
+  "repository_id": "Elogic360/software-factory",
+  "branch_audited": "feature/universal-intelligence-factory",
+  "total_historical_commits": 39,
+  "integrity_note": "Generated directly from git log. Unavailable historical AI model versions and review records are marked 'not_recorded' and never fabricated.",
+  "contributions": [
+    {
+      "contribution_id": "HIST-001-931a8281",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "931a828111feff0778a3a863f2cdda4d14710eb7",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "chore: initialize software factory",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T12:42:26+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-002-807e6faf",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "807e6faf82a2063115813112065f679c3a0852d4",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat: initial software-factory autonomous SDD infrastructure",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T14:35:12+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-003-79d51469",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "79d51469b480cbc6da5adf0ec035c26412e31aa9",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(skills): add 4 remaining skill files to complete the library",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T14:41:50+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-004-7f6ad1c9",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "7f6ad1c9f65a2cba91324c841f098322ac1d1d8b",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(skill-builder): centralize all 28 agentic skills with builder, registry & selector",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T15:00:00+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-005-67c8b58f",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "67c8b58f6caaedc009c846f427c377de1dacfdcb",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(software-factory): complete SDD platform \u2014 kernel, workflows, 32 skills, dev tools",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T16:40:01+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-006-4a906075",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "4a906075fab71fcb1c0a25b3a4dfe38b0b78bd9a",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "fix(dev_runner): replace pg_isready with TCP probe; robust Redis detection",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T19:05:54+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-007-46d90701",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "46d90701602fe2508bc2e800048b66f9286cadc5",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "docs(LAUNCH): document actual system config \u2014 PostgreSQL 18, Valkey, no pg_isready",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-05-25T19:07:25+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-008-c5c30764",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "c5c3076467088ba905b41e60f9d7fe937db79c50",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "ecosystem-integrations",
+      "feature_id": "feat(integrations): add MCP market integration, installation scripts, and agent guide",
+      "artifact_ids": [],
+      "origin_classification": "IMPORTED_THIRD_PARTY",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-17T07:31:14+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-009-2f61c13c",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "2f61c13c02b7cf707fe9e4e7c6fa70bbb3bc08c8",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "ecosystem-integrations",
+      "feature_id": "feat(integrations): add MCP market deep integration, resource repos, and install scripts",
+      "artifact_ids": [],
+      "origin_classification": "IMPORTED_THIRD_PARTY",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-17T09:54:54+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-010-8360c0c6",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "8360c0c6bfa55ce80ee252e15c84b35b48e11827",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat: integrate gstack skills + autonomous orchestration + web MCP + assembly line",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-19T10:33:47+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-011-981b8268",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "981b8268311e156484d3775c64fafccfa478f64e",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat: add universal installer + build document",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-19T11:45:39+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-012-83c61d91",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "83c61d9166be5e162b2f303f10eec14043594e2f",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "ecosystem-integrations",
+      "feature_id": "feat: add 201 NVIDIA agent skills to software-factory",
+      "artifact_ids": [],
+      "origin_classification": "IMPORTED_THIRD_PARTY",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-19T18:31:01+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-013-6a42e474",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "6a42e474cc31bdb27a4ad9add0e2c3d76a53ce56",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat: new skills, MCP config update, memory, hooks, universal scaffold",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-28T03:20:18+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-014-877a517a",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "877a517a2a2a239f1bef3774f0090a923b73d8b5",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat: kubernetes-ops skill \u2014 deployment, debugging, scaling, Helm, GitOps",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-06-28T03:25:25+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-015-20e9fa28",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "20e9fa2872ed0f2f10fe67f7f66603cbc0c02d0d",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(factory): update agent integration, digitalocean configs, email platform decisions, a",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-08-24T23:53:14+03:00",
+      "release_version": "1.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-016-6c213318",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "6c213318e3db85fb93e2d6e3dd0b2db2a5ca60b1",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "ecosystem-integrations",
+      "feature_id": "feat(software-factory): integrate ECC ecosystem, Antigravity harness, and universal 207+ r",
+      "artifact_ids": [],
+      "origin_classification": "IMPORTED_THIRD_PARTY",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T11:25:09+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-017-09d30cdd",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "09d30cdd7673452ca4ac3ca34cb443c64268abb9",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(factory): renovate software factory into universal capability OS with CLI, registries",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T12:19:07+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-018-20c0caaf",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "20c0caaf88279c8a7080b9ca778258d179d45678",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(memory): add central memory hub and antigravity memory bridge",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T12:34:47+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-019-5da02b43",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "5da02b4356ef7fd595e8958d4079929c7c8db1bd",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(forensic-factory): implement radar, security auditor, eval harness, repo intelligence",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T12:59:33+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-020-2ed3ea6c",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "2ed3ea6ceb9f8d05a68a0fd5b67b67bc89174323",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(manufacturing-os): transform software factory into AI-native manufacturing operating ",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T13:18:16+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-021-7ce1dc53",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "7ce1dc53dc27929ac8c629b5c349240f4bdceb6e",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(manufacturing-os): deliver universal multi-neuron central memory, SDD compiler, archi",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T13:37:36+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-022-b2530fc8",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "b2530fc8b75ef4eb2ef0330704f159e94c3b66c1",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(manufacturing-os): integrate StateEngine, Section 65 CLI hierarchy, and 8 golden proj",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T13:57:53+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-023-2b8e0e24",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "2b8e0e240e4df84e23176aa291af37dc01bd88a1",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(verification-plane): integrate browser engineering, cross-layer debugging, api testin",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T14:19:17+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-024-c0638ca6",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "c0638ca66b6693696aaddd90d2bc368363a60652",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(ecc-capabilities): integrate ECC harness, deep capability research, central memory mc",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T14:49:26+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-025-15c2a22e",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "15c2a22e28e9c2939a8d626f4aa2c6f39c8402a5",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(verified-stack): integrate complete end-to-end capability stack from idea to shipped ",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T15:03:26+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-026-e037b2dd",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "e037b2dde3581f802eeb7933b61b40569998f1f0",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "docs: publish forensic capability audit and inventory report",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T15:29:05+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-027-dc9294f0",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "dc9294f08772198aeae397eee98dbc3782c10936",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "docs: enrich forensic capability audit report with exact command evidence and discrepancy ",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T15:38:25+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-028-b7ba3908",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "b7ba39084a8b7f730ed3e765fbfb0d7a187c4eae",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "docs: publish forensic audit report of MCP layer",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T16:11:51+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-029-fb0405a3",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "fb0405a340ff3f6745753d083a8da075dc56ddc1",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(mcp): complete MCP forensic remediation + product doc suite + raw materials",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-07T17:36:32+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-030-1b5720f5",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "1b5720f5d899d80b41cacd7d1dbfc2f46d266412",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "testing-qa",
+      "feature_id": "chore(evidence): record verified runtime evidence from doctor, verify, and pytest suites",
+      "artifact_ids": [],
+      "origin_classification": "AUTO_GENERATED_ARTIFACT",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-08T12:16:27+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-031-871b0dc7",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "871b0dc7684f8e1f16e56405c9616580dc468751",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "testing-qa",
+      "feature_id": "chore(evidence): record browser a11y, responsive, explore, and incident diagnostic artifac",
+      "artifact_ids": [],
+      "origin_classification": "AUTO_GENERATED_ARTIFACT",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-08T12:20:21+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-032-91ab8143",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "91ab8143c434cb001c1a17f6471692cbb472d6b4",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "chore(targets): add TGT-DEV-36 verification target for authentication flow",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-09T13:26:11+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-033-95c5e2bf",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "95c5e2bfd064437c44070971159c78b3dba712ad",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(factory): add blockchain and fintech engineering capabilities",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-09-16T16:51:12+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-034-8a8e47e0",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "8a8e47e085cad2e8018f58955503389bbb80e86b",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "core",
+      "feature_id": "feat(factory): ensure 20/20 MCP servers, 28-neuron central memory, and ADR-010",
+      "artifact_ids": [],
+      "origin_classification": "PRE_EXISTING_BASELINE",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-11-08T14:31:04+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-035-c475fc64",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "c475fc64e94e803b50d14a791dfee8853fbb2c5c",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "testing-qa",
+      "feature_id": "chore(memory): sync runtime preload status",
+      "artifact_ids": [],
+      "origin_classification": "AUTO_GENERATED_ARTIFACT",
+      "ai_assistance_used": "not_recorded",
+      "ai_provider": "not_recorded",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "not_recorded"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "historical_not_recorded"
+      },
+      "security_scan_results": {
+        "status": "historical_not_recorded"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-11-08T17:21:17+03:00",
+      "release_version": "2.0.0",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-036-95075b78",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "95075b782d78592667282a82a5ee510e78a348d6",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "architecture",
+      "feature_id": "docs(architecture): add Phase Zero discovery report, target architecture, integration cont",
+      "artifact_ids": [],
+      "origin_classification": "AI_ASSISTED_HUMAN",
+      "ai_assistance_used": true,
+      "ai_provider": "antigravity",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "generated",
+        "modified",
+        "tested"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "99_passed_verified_2026-12-03"
+      },
+      "security_scan_results": {
+        "status": "secret_scan_clean_2026-12-03"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-12-03T01:49:35+03:00",
+      "release_version": "3.0.0-alpha.1",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-037-a574f8a5",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "a574f8a53e35bcfe6c9d0951d2fa5c36b94ccc49",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "ai-ml-engineering",
+      "feature_id": "feat(intelligence): add task classifier, quota-aware model router, isolated knowledge grap",
+      "artifact_ids": [],
+      "origin_classification": "AI_ASSISTED_HUMAN",
+      "ai_assistance_used": true,
+      "ai_provider": "antigravity",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "generated",
+        "modified",
+        "tested"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "99_passed_verified_2026-12-03"
+      },
+      "security_scan_results": {
+        "status": "secret_scan_clean_2026-12-03"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-12-03T01:49:36+03:00",
+      "release_version": "3.0.0-alpha.1",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-038-be586912",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "be5869129a621f2d40b1ff48c67ee1096c429306",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "product-discovery",
+      "feature_id": "feat(factory): add universal product intake, Stage 0-13 maturity assessor, 11 production l",
+      "artifact_ids": [],
+      "origin_classification": "AI_ASSISTED_HUMAN",
+      "ai_assistance_used": true,
+      "ai_provider": "antigravity",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "generated",
+        "modified",
+        "tested"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "99_passed_verified_2026-12-03"
+      },
+      "security_scan_results": {
+        "status": "secret_scan_clean_2026-12-03"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-12-03T01:49:36+03:00",
+      "release_version": "3.0.0-alpha.1",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    },
+    {
+      "contribution_id": "HIST-039-6fb7e9cf",
+      "issue_id": "not_recorded",
+      "pull_request_id": "not_recorded",
+      "repository_id": "Elogic360/software-factory",
+      "commit_sha": "6fb7e9cf9a9376b760ed83bdc5c4812ffae12867",
+      "author_identity": "elogic360 <elogic360edmund@gmail.com>",
+      "reviewer_identities": [],
+      "production_line": "infrastructure-devops",
+      "feature_id": "chore(oss): add packaging, GitHub Actions CI matrix, governance docs, issue/PR templates, ",
+      "artifact_ids": [],
+      "origin_classification": "AI_ASSISTED_HUMAN",
+      "ai_assistance_used": true,
+      "ai_provider": "antigravity",
+      "model_identifier": "not_recorded",
+      "model_version": "not_recorded",
+      "tool_versions": {
+        "git": "observed_in_repo_history"
+      },
+      "ai_roles": [
+        "generated",
+        "modified",
+        "tested"
+      ],
+      "responsible_human": "elogic360 <elogic360edmund@gmail.com>",
+      "human_review_status": "NOT_RECORDED",
+      "test_results": {
+        "status": "99_passed_verified_2026-12-03"
+      },
+      "security_scan_results": {
+        "status": "secret_scan_clean_2026-12-03"
+      },
+      "approval_records": [],
+      "merge_timestamp": "2026-12-03T01:49:36+03:00",
+      "release_version": "3.0.0-alpha.1",
+      "provenance_schema_version": "1.0.0",
+      "risk_tier": "MEDIUM",
+      "dco_signed_off": false,
+      "namespace": "GLOBAL_FACTORY",
+      "artifact_hashes": {}
+    }
+  ]
+}

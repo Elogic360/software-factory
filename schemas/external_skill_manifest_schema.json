@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Elogic360/software-factory/schemas/external_skill_manifest_schema.json",
+  "title": "Software Factory External Skill Manifest Schema",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "manifest_schema_version",
+    "skill_id",
+    "publisher_metadata",
+    "factory_metadata"
+  ],
+  "properties": {
+    "manifest_schema_version": { "type": "string", "const": "1.0.0" },
+    "skill_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+    "publisher_metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "publisher",
+        "source_type",
+        "source_uri",
+        "version",
+        "immutable_revision",
+        "license_class",
+        "license_identifier",
+        "license_evidence",
+        "terms_of_service_url",
+        "required_attribution",
+        "installation_requirements",
+        "runtime_requirements",
+        "dependencies",
+        "required_permissions",
+        "supported_production_lines"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "description": { "type": "string" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "publisher_type": { "type": "string", "enum": ["official", "third_party", "community", "internal", "unknown"] },
+        "source_type": { "type": "string", "enum": ["git_repository", "registry_index", "official_publisher", "local_directory"] },
+        "source_uri": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "immutable_revision": { "type": "string", "minLength": 1 },
+        "license_class": {
+          "type": "string",
+          "enum": [
+            "OPEN_SOURCE",
+            "SOURCE_AVAILABLE",
+            "PROPRIETARY",
+            "CUSTOM_LICENSE",
+            "TOS_RESTRICTED",
+            "UNLICENSED",
+            "UNKNOWN"
+          ]
+        },
+        "license_identifier": { "type": "string" },
+        "license_evidence": { "type": "string" },
+        "terms_of_service_url": { "type": "string" },
+        "required_attribution": { "type": "string" },
+        "installation_requirements": { "type": "array", "items": { "type": "string" } },
+        "runtime_requirements": { "type": "array", "items": { "type": "string" } },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "required_permissions": {
+          "type": "object",
+          "required": ["filesystem_scope", "network_access", "env_access", "cross_product_access"],
+          "properties": {
+            "filesystem_scope": { "type": "string", "enum": ["none", "read_only_product", "scoped_product_output"] },
+            "network_access": { "type": "boolean" },
+            "env_access": { "type": "boolean" },
+            "cross_product_access": { "type": "boolean" },
+            "allowed_commands": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "supported_production_lines": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "factory_metadata": {
+      "type": "object",
+      "required": [
+        "integrity_sha256",
+        "verification_status",
+        "policy_verdict",
+        "installed_at",
+        "installed_for_product"
+      ],
+      "properties": {
+        "integrity_sha256": { "type": "string" },
+        "verification_status": { "type": "string", "enum": ["UNVERIFIED", "VERIFIED", "INTEGRITY_FAILED", "SOURCE_UNAVAILABLE", "REVOKED"] },
+        "policy_verdict": { "type": "string", "enum": ["ALLOWED", "ALLOWED_WITH_CONDITIONS", "REQUIRES_OWNER_APPROVAL", "REQUIRES_LEGAL_REVIEW", "BLOCKED", "UNKNOWN"] },
+        "installed_at": { "type": ["string", "number", "null"] },
+        "installed_for_product": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "authorized_to_execute": { "type": "boolean" }
+      }
+    }
+  }
+}

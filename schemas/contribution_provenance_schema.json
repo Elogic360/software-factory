@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Elogic360/software-factory/schemas/contribution_provenance_schema.json",
+  "title": "Software Factory Contribution Provenance Schema",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "contribution_id",
+    "issue_id",
+    "pull_request_id",
+    "repository_id",
+    "commit_sha",
+    "author_identity",
+    "reviewer_identities",
+    "production_line",
+    "feature_id",
+    "artifact_ids",
+    "origin_classification",
+    "ai_assistance_used",
+    "ai_provider",
+    "model_identifier",
+    "model_version",
+    "tool_versions",
+    "human_review_status",
+    "test_results",
+    "security_scan_results",
+    "approval_records",
+    "merge_timestamp",
+    "release_version",
+    "provenance_schema_version"
+  ],
+  "properties": {
+    "contribution_id": { "type": "string", "minLength": 3 },
+    "issue_id": { "type": "string" },
+    "pull_request_id": { "type": "string" },
+    "repository_id": { "type": "string" },
+    "commit_sha": { "type": "string" },
+    "author_identity": { "type": "string", "minLength": 1 },
+    "reviewer_identities": { "type": "array", "items": { "type": "string" } },
+    "production_line": { "type": "string" },
+    "feature_id": { "type": "string" },
+    "artifact_ids": { "type": "array", "items": { "type": "string" } },
+    "origin_classification": {
+      "type": "string",
+      "enum": [
+        "HUMAN_AUTHORED",
+        "AI_ASSISTED_HUMAN",
+        "AI_GENERATED_HUMAN_REVIEWED",
+        "IMPORTED_THIRD_PARTY",
+        "AUTO_GENERATED_ARTIFACT",
+        "PRE_EXISTING_BASELINE"
+      ]
+    },
+    "ai_assistance_used": { "type": ["boolean", "string"] },
+    "ai_provider": { "type": "string" },
+    "model_identifier": { "type": "string" },
+    "model_version": { "type": "string" },
+    "tool_versions": { "type": "object" },
+    "ai_roles": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["generated", "modified", "reviewed", "tested", "not_applicable", "not_recorded"] }
+    },
+    "responsible_human": { "type": "string" },
+    "human_review_status": {
+      "type": "string",
+      "enum": ["PENDING", "APPROVED", "CHANGES_REQUESTED", "REJECTED", "NOT_RECORDED"]
+    },
+    "test_results": { "type": "object" },
+    "security_scan_results": { "type": "object" },
+    "approval_records": { "type": "array", "items": { "type": "object" } },
+    "merge_timestamp": { "type": ["string", "number", "null"] },
+    "release_version": { "type": "string" },
+    "provenance_schema_version": { "type": "string", "const": "1.0.0" },
+    "risk_tier": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+    "dco_signed_off": { "type": "boolean" },
+    "namespace": { "type": "string" },
+    "artifact_hashes": { "type": "object" }
+  },
+  "additionalProperties": false
+}

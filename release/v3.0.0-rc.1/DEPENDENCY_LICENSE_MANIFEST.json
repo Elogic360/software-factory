@@ -1,0 +1,41 @@
+{
+  "release_candidate": "3.0.0-rc.1",
+  "intended_license": "Apache-2.0 (pending owner sign-off in docs/OWNER_LICENSE_APPROVAL.md)",
+  "runtime_dependencies": {
+    "PyYAML>=6.0": "MIT",
+    "PyJWT>=2.8.0": "MIT"
+  },
+  "dev_dependencies": {
+    "pytest>=8.0": "MIT"
+  },
+  "optional_document_backends": {
+    "python-docx": "MIT",
+    "pypdf": "BSD-3-Clause",
+    "python-pptx": "MIT",
+    "openpyxl": "MIT"
+  },
+  "built_archive_audits": [
+    {
+      "archive": "software_factory-3.0.0rc1-py3-none-any.whl",
+      "member_count": 96,
+      "has_license": true,
+      "has_notice": true,
+      "blocked_hits": [],
+      "clean": true
+    },
+    {
+      "archive": "software_factory-3.0.0rc1.tar.gz",
+      "member_count": 164,
+      "has_license": true,
+      "has_notice": true,
+      "blocked_hits": [],
+      "clean": true
+    }
+  ],
+  "working_repo_exceptions_to_exclude_before_public_push": {
+    "restricted_tos_files_count": 24,
+    "copyleft_files_count": 0,
+    "integral_market_assets_count": 14,
+    "approved_anthropic_apache_skills_count": 12
+  }
+}

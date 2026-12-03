@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+id: "docs-qa-production-line"
+name: "Documentation Quality Assurance Production Line"
+version: "1.0.0"
+extension_type: "production_line"
+maintainer: "Software Factory Community Contributors"
+description: "Minimal reference production-line extension validating Markdown headings, title presence, and local relative links."
+capabilities:
+  - "markdown-heading-validation"
+  - "relative-link-verification"
+required_interfaces:
+  - "production_line/v1"
+dependencies: []
+permissions:
+  filesystem_scope: "read_only_workspace"
+  network_access: false
+  cross_product_access: false
+  allowed_paths:
+    - "docs/*"
+    - "README.md"
+security_classification: "READ_ONLY"
+compatibility_range: ">=3.0.0,<4.0.0"
+test_suite: "test_extension.py"
+license: "Apache-2.0"
+entrypoint: "handler.py:validate_markdown_docs"
+provenance:
+  origin_classification: "AI_ASSISTED_HUMAN"
+  author_identity: "elogic360 <elogic360edmund@gmail.com>"
+  ai_assistance_used: true
+  source_repository: "https://github.com/Elogic360/software-factory"
