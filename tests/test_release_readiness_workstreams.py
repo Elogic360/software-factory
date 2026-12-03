@@ -31,7 +31,7 @@ from core.subject_factor_adapter import (
 FACTORY_ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_license_auditor_detects_restricted_tos_and_zero_copyleft():
+def test_license_auditor_detects_restricted_tos_and_zero_copyleft(tmp_path: Path):
     auditor = LicenseAuditor()
     report = auditor.audit_directory(FACTORY_ROOT)
     assert report.apache_license_verified is True
@@ -39,11 +39,29 @@ def test_license_auditor_detects_restricted_tos_and_zero_copyleft():
     assert report.third_party_inventory_present is True
     # Zero GPL/AGPL anywhere in repo
     assert report.copyleft_files == []
-    # Correctly distinguishes the 12 Apache-2.0 Anthropic skills vs the 24 restricted ToS dirs
+    # Correctly preserves the 12 Apache-2.0 Anthropic skills
     assert len(report.approved_anthropic_apache_skills) == 12
-    assert len(report.restricted_tos_files) == 24
-    # Working repo is honestly flagged NOT public_release_clean until staged/pruned
-    assert report.public_release_clean is False
+    # Either unpruned working tree (24 ToS dirs) or pruned public release tree (0 ToS dirs & clean)
+    if len(report.restricted_tos_files) == 0:
+        assert report.integral_market_assets == []
+        assert report.public_release_clean is True
+    else:
+        assert len(report.restricted_tos_files) == 24
+        assert report.public_release_clean is False
+
+    # Always verify ToS detection on a synthetic mini-repo
+    mini = tmp_path / "mini_tos"
+    (mini / "integrations" / "anthropic-skills" / "skills" / "docx").mkdir(parents=True)
+    (mini / "LICENSE").write_text((FACTORY_ROOT / "LICENSE").read_text(encoding="utf-8"), encoding="utf-8")
+    (mini / "NOTICE").write_text("Notice", encoding="utf-8")
+    (mini / "THIRD_PARTY_LICENSES.md").write_text("TP", encoding="utf-8")
+    (mini / "integrations" / "anthropic-skills" / "skills" / "docx" / "LICENSE.txt").write_text(
+        "Governed by Commercial Terms of Service. Source-available, not open source.\n",
+        encoding="utf-8",
+    )
+    mini_rep = auditor.audit_directory(mini)
+    assert len(mini_rep.restricted_tos_files) == 1
+    assert mini_rep.public_release_clean is False
 
 
 def test_public_export_staging_produces_clean_tree(tmp_path: Path):
